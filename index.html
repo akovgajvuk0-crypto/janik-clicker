@@ -3010,7 +3010,47 @@ $('onlineLogout').addEventListener('click',async()=>{try{await signOut(auth)}cat
 $('onlineAccountLogout').addEventListener('click',async()=>{try{await signOut(auth)}catch(e){message(friendly(e),true)}});
 $('onlineSync').addEventListener('click',()=>uploadGame(true));
 setupProfile();
-onAuthStateChanged(auth,async user=>{currentUser=user;cloudReady=false;watchGlobalEvents();if(!user&&publicProfileHeartbeat){clearInterval(publicProfileHeartbeat);publicProfileHeartbeat=null;}$('onlinePanel').hidden=!!user;$('onlineAccountLogout').hidden=!user;$('onlineLogout').hidden=!user;$('onlineSync').hidden=!user;$('onlineEmail').disabled=!!user;$('onlinePassword').disabled=!!user;$('onlineRegister').hidden=!!user;$('onlineLogin').hidden=!!user;
+
+// Each signed-in account gets its own local copy. The old game used one shared
+// localStorage key, so switching accounts could upload the previous player's paws.
+const ACCOUNT_OWNER_KEY='janik_local_save_owner_uid_v1';
+const ACCOUNT_DATA_KEYS=[KEY,GOLD_KEY,'janik_update9_progress_v1','janik_clicker_v3_extra','janik_clicker_ultra_7_addon_v1'];
+const accountDataKey=(key,uid)=>key+'__account_'+uid;
+function prepareAccountStorage(uid){
+ let owner='';
+ try{owner=localStorage.getItem(ACCOUNT_OWNER_KEY)||'';}catch(e){}
+ if(!owner){
+  let hasLocal=false;
+  try{hasLocal=ACCOUNT_DATA_KEYS.some(key=>localStorage.getItem(key)!==null);}catch(e){}
+  if(hasLocal){
+   const keep=confirm('Найдено старое локальное сохранение, ещё не привязанное к аккаунту.\n\nОК — это сохранение принадлежит аккаунту, в который ты сейчас вошёл.\nОтмена — не переносить его, чтобы не смешать прогресс разных аккаунтов (резервная копия останется на устройстве).');
+   if(!keep){
+    for(const key of ACCOUNT_DATA_KEYS){
+     try{const value=localStorage.getItem(key);if(value!==null)localStorage.setItem(key+'__unassigned_backup_v1',value);localStorage.removeItem(key);}catch(e){}
+    }
+   }
+  }
+  try{localStorage.setItem(ACCOUNT_OWNER_KEY,uid);}catch(e){}
+  return false;
+ }
+ if(owner===uid)return false;
+ // Save the account being left before switching to the next account.
+ for(const key of ACCOUNT_DATA_KEYS){
+  try{const value=localStorage.getItem(key);if(value!==null)localStorage.setItem(accountDataKey(key,owner),value);}catch(e){}
+ }
+ // Restore only the target account's data. A new account starts with a clean save.
+ for(const key of ACCOUNT_DATA_KEYS){
+  try{
+   const value=localStorage.getItem(accountDataKey(key,uid));
+   if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);
+  }catch(e){}
+ }
+ try{localStorage.setItem(ACCOUNT_OWNER_KEY,uid);}catch(e){}
+ return true;
+}
+onAuthStateChanged(auth,async user=>{
+ if(user&&prepareAccountStorage(user.uid)){currentUser=user;cloudReady=false;location.reload();return;}
+ currentUser=user;cloudReady=false;watchGlobalEvents();if(!user&&publicProfileHeartbeat){clearInterval(publicProfileHeartbeat);publicProfileHeartbeat=null;}$('onlinePanel').hidden=!!user;$('onlineAccountLogout').hidden=!user;$('onlineLogout').hidden=!user;$('onlineSync').hidden=!user;$('onlineEmail').disabled=!!user;$('onlinePassword').disabled=!!user;$('onlineRegister').hidden=!!user;$('onlineLogin').hidden=!!user;
  if(!user){stopGrowthListeners();if(stopCreatorMonitor){stopCreatorMonitor();stopCreatorMonitor=null}if(stopBanWatch){stopBanWatch();stopBanWatch=null}if(stopFriendRequests){stopFriendRequests();stopFriendRequests=null}if(stopFriendships){stopFriendships();stopFriendships=null}friendshipCache={};staffRole='';refreshAdminVisibility();clearGuildChat();activeGuildId=null;guildPanel.hidden=true;loadGuildDirectory();profileData={name:'',avatar:'🐱'};setupProfile();paintProfile();$('profileStatus').textContent='Войди в аккаунт, чтобы настроить профиль.';status('Не выполнен вход');message('Создай аккаунт или войди, чтобы включить облачное сохранение.');return}
  status('Выполнен вход: '+(user.email||'игрок'));message('Проверяем облачное сохранение…');
  try{
