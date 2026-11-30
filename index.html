@@ -399,7 +399,7 @@ html.light-mode .pet-card,html.light-mode .achievement-card {background:#fff !im
 input,.search{-webkit-user-select:text;user-select:text}
 
 /* layout stability: nothing should jump or overflow when texts/numbers change */
-html{scrollbar-gutter:stable}
+html{scrollbar-gutter:auto!important}
 body{min-height:100vh;min-height:100dvh}
 .top{flex-direction:column;align-items:stretch;gap:10px}
 .brand h1{white-space:nowrap}
@@ -3221,20 +3221,26 @@ $('welcomeStopButton')?.addEventListener('click',async()=>{if(currentUser?.uid!=
 </style>
 
 
-<style id="janik-hide-scrollbars">
-/* Скрываем визуальную полосу прокрутки, не отключая прокрутку пальцем. */
-html, body, * {
+<style id="janik-hide-scrollbars-v2">
+/* Hide visual scrollbars in the page and nested scrollable panels; keep touch scrolling enabled. */
+html, body, body * {
   scrollbar-width: none !important;
   -ms-overflow-style: none !important;
 }
-html::-webkit-scrollbar,
-body::-webkit-scrollbar,
-*::-webkit-scrollbar {
+html::-webkit-scrollbar, body::-webkit-scrollbar, body *::-webkit-scrollbar,
+html::-webkit-scrollbar-track, body::-webkit-scrollbar-track, body *::-webkit-scrollbar-track,
+html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb, body *::-webkit-scrollbar-thumb {
   display: none !important;
   width: 0 !important;
   height: 0 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
   background: transparent !important;
+  border: 0 !important;
+  opacity: 0 !important;
+}
+@media (max-width: 760px) {
+  html, body { scrollbar-gutter: auto !important; }
 }
 </style>
-
 </body></html>
