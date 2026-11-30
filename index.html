@@ -3220,4 +3220,21 @@ $('welcomeStopButton')?.addEventListener('click',async()=>{if(currentUser?.uid!=
 }
 </style>
 
+
+<style id="janik-hide-scrollbars">
+/* Скрываем визуальную полосу прокрутки, не отключая прокрутку пальцем. */
+html, body, * {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+</style>
+
 </body></html>
