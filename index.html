@@ -805,6 +805,7 @@ button,input,select,textarea{max-width:100%;min-width:0}
 <button class="menu-btn" data-page="base"><span class="menu-icon">🏡</span><span><span class="menu-label">База Жаника</span><span class="menu-sub">Постройки и усиления</span></span></button>
 <button class="menu-btn" data-page="offline"><span class="menu-icon">🌙</span><span><span class="menu-label">Оффлайн-центр</span><span class="menu-sub">Доход пока тебя нет</span></span></button>
 <button class="menu-btn" data-page="ultra7"><span class="menu-icon">🚀</span><span><span class="menu-label">ULTRA 7.0</span><span class="menu-sub">Галактика и новые системы</span></span></button>
+<button class="menu-btn" data-page="update9"><span class="menu-icon">🌠</span><span><span class="menu-label">UPDATE 9.0</span><span class="menu-sub">Задания, пропуск и босс</span></span></button>
 </nav><section class="panel arena" id="homePage"><button class="cat" id="cat" aria-label="Нажми на Жаника">🐱</button><h2>Погладь Жаника!</h2><p>Каждое нажатие приносит лапки. Покупай улучшения и разгоняй доход.</p><div class="actions"><button class="btn primary" id="bonus">🎁 Забрать бонус</button><button class="btn" id="autoIncomeToggle" type="button">🤖 Авто-доход: вкл.</button><button class="btn special-boost" id="autoBoostBtn" type="button">🚀 Усилить авто-доход</button><button class="btn" id="tutorialToggle" type="button">📘 Обучение</button><button class="btn" id="save">💾 Сохранить</button><button class="btn danger" id="reset">🔄 Новая игра</button></div></section><section class="panel" id="tutorialPanel" style="margin-top:13px;display:none"><h2 style="margin:0 0 8px;font-size:18px">📘 Быстрый старт</h2><p style="color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 10px">1. Нажимай на Жаника — каждое нажатие приносит лапки. 2. В магазине покупай улучшения клика и авто-дохода. 3. В разделе «Механики» собирай золотые лапки, выполняй задания и открывай престиж. 4. В «Приключениях» сражайся с боссами, открывай миры и собирай коллекцию. Прогресс сохраняется автоматически.</p><div class="actions"><button class="btn primary" id="tutorialClose">Понятно!</button></div></section><section class="panel" id="recordsPanel" style="margin-top:13px"><h2 style="margin:0 0 10px;font-size:18px">📊 Статистика и рекорды</h2><div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="stat"><span>👆 Всего кликов</span><strong id="recordClicks">0</strong></div><div class="stat"><span>🐾 Всего заработано</span><strong id="recordEarned">0</strong></div><div class="stat"><span>🛒 Покупок</span><strong id="recordPurchases">0</strong></div><div class="stat"><span>🏆 Достижений</span><strong id="recordAchievements">0/9</strong></div><div class="stat"><span>👑 Престижей пройдено</span><strong id="recordPrestiges">0</strong></div></div></section><section class="panel features menu-page" id="featuresPage" style="margin-top:13px"><h2 style="margin:0 0 8px;font-size:18px">✨ Особые механики</h2><div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="stat"><span>🌟 Золотые лапки</span><strong id="gold">0</strong></div><div class="stat"><span>🎯 Критический шанс</span><strong id="crit">8%</strong></div><div class="stat"><span>🐾 Питомец</span><strong id="pet">Нет</strong><small id="petRarity" style="display:block;margin-top:4px;color:var(--muted)">Редкость: —</small></div><div class="stat"><span>👑 Престиж</span><strong id="prestige">0 · ×1</strong></div></div><p id="eventText" style="color:var(--muted);font-size:12px;margin:10px 0">🎲 Случайные события появляются во время игры.</p><div class="wheel-game" id="wheelGame" aria-label="Колесо удачи">
 <div class="wheel-pointer" aria-hidden="true">▼</div><div class="wheel-disc" id="wheelDisc" role="img" aria-label="Секторы колеса удачи"><span class="wheel-label wl1">🐾<br>ЛАПКИ</span><span class="wheel-label wl2">💛<br>ЗОЛОТО</span><span class="wheel-label wl3">⚡<br>×2 КЛИКИ</span><span class="wheel-label wl4">🎁<br>ДЖЕКПОТ</span><span class="wheel-label wl5">🐾<br>МЕГА-ПРИЗ</span><span class="wheel-label wl6">💛<br>ЗОЛОТО+</span><span class="wheel-label wl7">🚀<br>АВТО ×3</span><span class="wheel-label wl8">🐱<br>РЕДКИЙ ПИТОМЕЦ</span></div><div class="wheel-hub">🎡</div></div><p class="wheel-hint" id="wheelHint">🎁 Один бесплатный спин каждый день, дальше — 5 золотых лапок.</p>
 <div class="actions" style="margin-top:8px"><button class="btn" id="dailyBtn">📅 Ежедневные задания</button><button class="btn" id="wheelBtn">🎡 Колесо · 5 золота</button><button class="btn" id="petBtn">🐾 Купить питомца · 10 золота</button><button class="btn primary" id="prestigeBtn">👑 Престиж · 1 млрд лапок</button><button class="btn" id="autoClickerBtn">⚡ Автокликер 2.0 · 25 золота</button><button class="btn primary" id="superPrestigeBtn">🌌 Супер-престиж · 1 квадриллион</button><button class="btn" id="secretModeBtn">🕵️ Секретный режим</button></div>
@@ -1253,6 +1254,68 @@ button,input,select,textarea{max-width:100%;min-width:0}
 </div>
 </section>
 
+
+<section class="panel menu-page" id="update9Page" style="margin-top:13px">
+ <h2 style="margin:0 0 6px;font-size:20px">🌠 UPDATE 9.0 — НОВАЯ ЭРА</h2>
+ <p style="color:var(--muted);font-size:12px;margin:0 0 12px">Новые активности и коллекции. Старое сохранение не перезаписывается: данные UPDATE 9.0 хранятся отдельно.</p>
+ <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+  <div class="stat"><span>📅 Задания сегодня</span><strong id="u9DailyCount">0/3</strong></div>
+  <div class="stat"><span>🎟️ Уровень пропуска 9.0</span><strong id="u9PassLevel">1</strong></div>
+  <div class="stat"><span>📚 Записи энциклопедии</span><strong id="u9DexCount">0</strong></div>
+  <div class="stat"><span>🏷️ Открыто титулов</span><strong id="u9TitleCount">0</strong></div>
+ </div>
+ <div class="panel" style="margin-top:12px;padding:12px">
+  <h3 style="margin:0 0 6px">📅 Ежедневные задания</h3>
+  <p id="u9DailyDate" style="font-size:12px;color:var(--muted)">Задания обновляются каждый день.</p>
+  <div id="u9DailyList" style="display:grid;gap:8px"></div>
+  <button class="btn primary" id="u9DailyClaim" style="width:100%;margin-top:10px">Забрать награды</button>
+  <p id="u9DailyStatus" role="status" style="font-size:12px;color:var(--muted);margin:8px 0 0">Выполняй задания в обычной игре.</p>
+ </div>
+ <div class="panel" style="margin-top:12px;padding:12px">
+  <h3 style="margin:0 0 6px">🐉 Эволюция питомцев 2.0</h3>
+  <p id="u9EvolutionInfo" style="font-size:12px;color:var(--muted)">Усиль внешний облик питомца, выполняя задания и побеждая боссов.</p>
+  <div class="actions"><button class="btn" id="u9EvolveCosmetic">Открыть следующую форму · 3 жетона</button><button class="btn" id="u9GoPets">Мои питомцы</button></div>
+  <p id="u9EvolutionStatus" style="font-size:12px;color:var(--muted);margin:8px 0 0"></p>
+ </div>
+ <div class="panel" style="margin-top:12px;padding:12px">
+  <h3 style="margin:0 0 6px">🛡️ Гильдии 2.0</h3>
+  <p style="font-size:12px;color:var(--muted)">В игре уже есть онлайн-клубы, чат, участники и дуэли. Здесь — быстрый переход к клубной системе и клубным активностям.</p>
+  <button class="btn primary" id="u9GoGuild" style="width:100%">Открыть гильдии и чат</button>
+ </div>
+ <div class="panel" style="margin-top:12px;padding:12px">
+  <h3 style="margin:0 0 6px">🌌 Галактический мир 2.0</h3>
+  <p id="u9GalaxyInfo" style="font-size:12px;color:var(--muted)">Исследуй уже открытые миры и планеты.</p>
+  <div id="u9GalaxyList" class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px"></div>
+  <button class="btn" id="u9GoGalaxy" style="width:100%;margin-top:10px">Открыть карту приключений</button>
+ </div>
+ <div class="panel" style="margin-top:12px;padding:12px">
+  <h3 style="margin:0 0 6px">🎟️ Боевой пропуск 9.0</h3>
+  <p id="u9PassInfo" style="font-size:12px;color:var(--muted)">Получай опыт за задания. Каждый уровень даёт награду.</p>
+  <div style="height:12px;background:#28324e;border-radius:99px;overflow:hidden"><div id="u9PassBar" style="height:100%;width:0%;background:linear-gradient(90deg,#35d9ed,#a16cff);border-radius:99px"></div></div>
+  <button class="btn primary" id="u9PassClaim" style="width:100%;margin-top:10px">Забрать награду уровня</button>
+  <p id="u9PassStatus" style="font-size:12px;color:var(--muted);margin:8px 0 0"></p>
+ </div>
+ <div class="panel" style="margin-top:12px;padding:12px">
+  <h3 style="margin:0 0 6px">📚 Энциклопедия питомцев и открытий</h3>
+  <p id="u9DexInfo" style="font-size:12px;color:var(--muted)">Записи пополняются по мере открытия питомцев, миров и побед над боссами.</p>
+  <div id="u9DexList" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px"></div>
+ </div>
+ <div class="panel" style="margin-top:12px;padding:12px">
+  <h3 style="margin:0 0 6px">👑 Достижения и титулы</h3>
+  <p id="u9TitleInfo" style="font-size:12px;color:var(--muted)">Открывай титулы за игровые успехи.</p>
+  <select id="u9TitleSelect" class="search" style="margin:8px 0"><option value="">Выбери титул</option></select>
+  <button class="btn" id="u9TitleEquip" style="width:100%">Установить титул</button>
+  <p id="u9EquippedTitle" style="font-size:13px;color:var(--green);margin:8px 0 0">Текущий титул: Новичок</p>
+ </div>
+ <div class="panel" style="margin-top:12px;padding:12px">
+  <h3 style="margin:0 0 6px">🌍 Мировой босс — общий рейд</h3>
+  <p style="font-size:12px;color:var(--muted)">Игроки вместе уменьшают здоровье одного босса. Для участия нужен онлайн-аккаунт и подключение к Firebase.</p>
+  <div class="stat"><span id="u9BossName">🌌 Страж галактики</span><strong id="u9BossHp">Подключение…</strong></div>
+  <div style="height:13px;background:#28324e;border-radius:99px;overflow:hidden;margin:10px 0"><div id="u9BossBar" style="height:100%;width:100%;background:linear-gradient(90deg,#fb7185,#f59e0b)"></div></div>
+  <button class="btn primary" id="u9BossAttack" style="width:100%">⚔️ Нанести удар мировому боссу</button>
+  <p id="u9BossStatus" role="status" style="font-size:12px;color:var(--muted);margin:8px 0 0">Ожидание подключения…</p>
+ </div>
+</section>
 <div class="footer">JANIK: ИМПЕРИЯ ЛАПОК · NOVEX Games · Android Edition · Автосохранение</div></main><div class="chest-overlay" id="chestOverlay" role="dialog" aria-modal="true" aria-label="Открытие сундука">
  <div class="chest-modal">
   <div class="chest-sparkles" id="chestSparkles">✦ ✧ ✦</div>
@@ -1462,7 +1525,7 @@ function render(){renderStats();renderShop();renderFeatures();renderAdventure()}
 window.addEventListener('janik:admin-currency',event=>{
  const incoming=event.detail;
  if(!incoming||typeof incoming!=='object')return;
- state={...defaultState(),...incoming,owned:{...(incoming.owned||{})}};
+ state={...defaultState(),...incoming,owned:{...(incoming.owned||{})}};window.state=state;
  recalc();
  render();
  save();
@@ -1470,7 +1533,7 @@ window.addEventListener('janik:admin-currency',event=>{
 function tapCat(){playTone('clicker');if(miniTimer)miniClicks++;let gain=clickGain();const globalEvent=typeof window!=='undefined'&&typeof window.__janikGlobalEventMultiplier==='function'?window.__janikGlobalEventMultiplier():1;gain=Math.floor(gain*globalEvent);state.clicks++;if(Date.now()-state.comboAt<1400)state.combo=Math.min(100,(state.combo||0)+1);else state.combo=1;state.comboAt=Date.now();ensureDaily();state.dailyClicks=(state.dailyClicks||0)+1;const critChance=Math.min(75,8+state.prestige*2+safeNum(state.superPrestige,0)*2+(state.skills.critical||0)*3);if(Math.random()*100<critChance){gain*=3+(state.skills.critical||0);state.gold=Math.min(MAX_VALUE,state.gold+1);toast('💥 КРИТ! ×'+(3+(state.skills.critical||0))+' лапок и +1 золото!')}state.paws=Math.min(MAX_VALUE,state.paws+gain);state.totalEarned=Math.min(MAX_VALUE,state.totalEarned+gain);checkAchievements();renderStats();renderFeatures();saveSoon()}
 // Pointer events count each finger independently on touchscreens.
 $('cat').addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();tapCat()});
-$('cat').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tapCat()}});$('bonus').addEventListener('click',()=>{if(state.bonusTaken){toast('Бонус уже забран в этой игре 😺');return}state.bonusTaken=true;const gift=Math.min(MAX_VALUE,Math.max(100,state.clickPower*100+state.autoRate*30));state.paws=Math.min(MAX_VALUE,state.paws+gift);state.totalEarned=Math.min(MAX_VALUE,state.totalEarned+gift);save();render();toast('Бонус: +'+fmt(gift)+' лапок! 🎁');$('bonus').textContent='✅ Бонус получен'});$('save').addEventListener('click',()=>save(false));$('reset').addEventListener('click',()=>{if(confirm('Начать новую игру? Все лапки и улучшения будут сброшены.')){state=defaultState();if(window.zhanikResetExtra)window.zhanikResetExtra();document.body.classList.remove('secret-mode');save();recalc();render();$('bonus').textContent='🎁 Забрать бонус';toast('Новая игра началась!')}});document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.cat;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));renderShop()}));let searchTimer=null;$('search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(renderShop,250)});
+$('cat').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tapCat()}});$('bonus').addEventListener('click',()=>{if(state.bonusTaken){toast('Бонус уже забран в этой игре 😺');return}state.bonusTaken=true;const gift=Math.min(MAX_VALUE,Math.max(100,state.clickPower*100+state.autoRate*30));state.paws=Math.min(MAX_VALUE,state.paws+gift);state.totalEarned=Math.min(MAX_VALUE,state.totalEarned+gift);save();render();toast('Бонус: +'+fmt(gift)+' лапок! 🎁');$('bonus').textContent='✅ Бонус получен'});$('save').addEventListener('click',()=>save(false));$('reset').addEventListener('click',()=>{if(confirm('Начать новую игру? Все лапки и улучшения будут сброшены.')){state=defaultState();window.state=state;if(window.zhanikResetExtra)window.zhanikResetExtra();document.body.classList.remove('secret-mode');save();recalc();render();$('bonus').textContent='🎁 Забрать бонус';toast('Новая игра началась!')}});document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.cat;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));renderShop()}));let searchTimer=null;$('search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(renderShop,250)});
 $('dailyBtn').addEventListener('click',()=>{ensureDaily();if(state.dailyClaimed){toast('Задание на сегодня уже выполнено 📅');return}if((state.dailyClicks||0)<50||(state.dailyPurchases||0)<3){toast('Нужно 50 кликов и 3 покупки сегодня!');return}state.dailyClaimed=true;const dailyReward=Math.floor(10*worldBonusMultiplier());state.gold=Math.min(MAX_VALUE,state.gold+dailyReward);checkAchievements();save();renderFeatures();toast('Задание выполнено! +'+dailyReward+' золотых лапок 🌟')});
 let wheelSpinning=false;let wheelRotation=0;let wheelAnimation=null;
 $('wheelBtn').addEventListener('click',()=>{
@@ -1559,11 +1622,12 @@ function showMenuPage(page){
   $('shopPage').classList.toggle('menu-visible',page==='shop');
   $('settingsPage').classList.toggle('menu-visible',page==='settings');
   $('petsPage').classList.toggle('menu-visible',page==='pets');$('basePage').classList.toggle('menu-visible',page==='base');$('offlinePage').classList.toggle('menu-visible',page==='offline');
-  $('ultra7Page')?.classList.toggle('menu-visible',page==='ultra7');
-  const labels={home:'Главная',shop:'Магазин',features:'Особые механики',adventure:'Приключения',leaderboard:'Таблица лидеров',profile:'Мой профиль',friends:'Друзья',growth:'Приглашения и новости',copyright:'Авторские права',admin:'Панель управления',settings:'Настройки графики',pets:'Команда питомцев',base:'База Жаника',offline:'Оффлайн-центр',ultra7:'ULTRA 7.0 — MEGA UPDATE'};
+  $('ultra7Page')?.classList.toggle('menu-visible',page==='ultra7');$('update9Page')?.classList.toggle('menu-visible',page==='update9');
+  const labels={home:'Главная',shop:'Магазин',features:'Особые механики',adventure:'Приключения',leaderboard:'Таблица лидеров',profile:'Мой профиль',friends:'Друзья',growth:'Приглашения и новости',copyright:'Авторские права',admin:'Панель управления',settings:'Настройки графики',pets:'Команда питомцев',base:'База Жаника',offline:'Оффлайн-центр',ultra7:'ULTRA 7.0 — MEGA UPDATE',update9:'UPDATE 9.0 — НОВАЯ ЭРА'};
   document.title='Janik: Империя Лапок — '+(labels[page]||'Меню');
-  if(page==='shop' && typeof renderShop==='function') renderShop();
+  if(page==='shop' && typeof renderShop==='function') renderShop();if(page==='update9'&&typeof window.renderJanikUpdate9==='function')window.renderJanikUpdate9();
 }
+window.showMenuPage=showMenuPage;window.state=state;window.WORLDS=WORLDS;window.save=save;window.clickGain=clickGain;window.toast=toast;window.fmt=fmt;
 document.querySelectorAll('.menu-btn').forEach(b=>b.addEventListener('click',()=>showMenuPage(b.dataset.page)));
 try{const savedSound=localStorage.getItem('janik_sound_v1');soundOn=savedSound===null?true:savedSound==='1'}catch(e){soundOn=true}
 function syncSoundButton(){const b=$('soundToggle');if(b){b.textContent=soundOn?'🔊 Звук: вкл.':'🔇 Звук: выкл.';b.setAttribute('aria-pressed',String(soundOn))}}
@@ -3124,6 +3188,30 @@ $('welcomePublishButton')?.addEventListener('click',async()=>{
 });
 $('welcomeStopButton')?.addEventListener('click',async()=>{if(currentUser?.uid!==CREATOR_UID)return;try{await update(ref(db,'welcomeEvent/current'),{active:false,updatedAt:growthNow()});growthSetStatus('creatorGrowthStatus','WELCOME EVENT остановлен.')}catch(e){growthSetStatus('creatorGrowthStatus','Ошибка остановки: '+e.message,true)}});
 
+// UPDATE 9.0: shared world boss bridge. The existing authenticated Firebase session is reused.
+window.janikUpdate9Online={
+ getUser:()=>currentUser?{uid:currentUser.uid,name:playerName()}:null,
+ async attack(damage){
+  if(!currentUser)throw new Error('Сначала войди в аккаунт Janik Online.');
+  const uid=currentUser.uid, safeDamage=Math.max(1,Math.min(1e15,Math.floor(Number(damage)||1))), attackToken=uid+'_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+  const bossRef=ref(db,'worldBoss/current');
+  const result=await runTransaction(bossRef,old=>{
+   const now=Date.now(), week=Math.floor(now/(7*86400000));
+   let b=old&&old.week===week?old:{week,hp:1000000000,maxHp:1000000000,defeats:0,lastHitAt:0};
+   if(Number(b.hp)<=0)b={...b,hp:Number(b.maxHp)||1000000000};
+   const hp=Math.max(0,Number(b.hp)-safeDamage);
+   if(hp<=0){const nextMax=Math.min(1e15,Math.floor((Number(b.maxHp)||1e9)*1.25));return {...b,hp:nextMax,maxHp:nextMax,defeats:(Number(b.defeats)||0)+1,lastDefeatedBy:uid,lastDefeatToken:attackToken,lastHitAt:now}}
+   return {...b,hp,lastHitAt:now};
+  });
+  if(!result.committed)throw new Error('Удар не сохранён. Попробуй ещё раз.');
+  return {...(result.snapshot.val()||{}),defeated:result.snapshot.val()?.lastDefeatToken===attackToken};
+ },
+ watch(callback){
+  const stop=onValue(ref(db,'worldBoss/current'),snap=>callback(snap.val()||null),err=>callback({error:err.message}));
+  return stop;
+ }
+};
+
 // Звуковое объявление создателя отключено по просьбе пользователя.
 
 </script>
@@ -3243,4 +3331,91 @@ html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb, body *::-webkit-sc
   html, body { scrollbar-gutter: auto !important; }
 }
 </style>
+
+<script id="janik-update-9-systems">
+(()=>{
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const KEY='janik_update9_progress_v1';
+ const today=()=>new Date().toLocaleDateString('en-CA');
+ const read=()=>{try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');return x&&typeof x==='object'?x:{}}catch(e){return {}}};
+ let u9={date:today(),claimed:false,xp:0,claimedLevels:0,tokens:0,cosmeticForm:0,equippedTitle:'',dailyBase:{},...(read())};
+ const safe=(n)=>Math.max(0,Math.floor(Number(n)||0));
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(u9))}catch(e){}};
+ const getGame=()=>window.state||null;
+ const fmt=n=>typeof window.fmt==='function'?window.fmt(n):String(n);
+ const toast=t=>{if(typeof window.toast==='function')window.toast(t);else alert(t)};
+ const tasks=[
+  {id:'clicks',name:'Активность',desc:'Сделай 100 кликов',goal:100,reward:1500,xp:40,read:g=>safe(g.clicks)-safe(u9.dailyBase.clicks)},
+  {id:'buys',name:'Покупатель',desc:'Купи 3 улучшения',goal:3,reward:2500,xp:50,read:g=>safe(g.purchases)-safe(u9.dailyBase.purchases)},
+  {id:'earned',name:'Собирай лапки',desc:'Заработай ещё 5 000 лапок',goal:5000,reward:3500,xp:60,read:g=>safe(g.totalEarned)-safe(u9.dailyBase.totalEarned)}
+ ];
+ const titles=[
+  {id:'newbie',name:'Новичок',ok:()=>true},
+  {id:'clicker',name:'Мастер кликов',ok:g=>safe(g.clicks)>=1000},
+  {id:'collector',name:'Коллекционер',ok:g=>(g.collection||[]).length>=10},
+  {id:'boss',name:'Покоритель боссов',ok:g=>safe(g.bossIndex)>=5},
+  {id:'explorer',name:'Путешественник',ok:g=>safe(g.world)>=4},
+  {id:'prestige',name:'Легенда престижа',ok:g=>safe(g.prestige)>=5},
+  {id:'evolver',name:'Повелитель эволюции',ok:g=>safe(g.petEvolution)>=3&&safe(g.petLevel)>0},
+  {id:'millionaire',name:'Миллионер лапок',ok:g=>safe(g.totalEarned)>=1000000}
+ ];
+ const dex=[
+  {id:'pet',name:'Первый питомец',emoji:'🐾',ok:g=>safe(g.petLevel)>0},
+  {id:'evo',name:'Эволюция',emoji:'🐉',ok:g=>safe(g.petEvolution)>0},
+  {id:'boss',name:'Первый босс',emoji:'👹',ok:g=>safe(g.bossIndex)>0},
+  {id:'world',name:'Новый мир',emoji:'🌍',ok:g=>safe(g.world)>0},
+  {id:'gold',name:'Золотые лапки',emoji:'💛',ok:g=>safe(g.gold)>=10},
+  {id:'prestige',name:'Престиж',emoji:'👑',ok:g=>safe(g.prestige)>0},
+  {id:'guild',name:'Гильдия',emoji:'🛡️',ok:()=>!!document.getElementById('guildOnlinePanel')&&!document.getElementById('guildOnlinePanel').hidden},
+  {id:'skin',name:'Новый облик',emoji:'🎭',ok:g=>safe(g.skin)>0}
+ ];
+ function ensureDaily(g){
+  const d=today();
+  if(u9.date!==d){u9.date=d;u9.claimed=false;u9.dailyBase={clicks:safe(g.clicks),purchases:safe(g.purchases),totalEarned:safe(g.totalEarned)};save()}
+  if(!u9.dailyBase||!Object.keys(u9.dailyBase).length)u9.dailyBase={clicks:safe(g.clicks),purchases:safe(g.purchases),totalEarned:safe(g.totalEarned)};
+ }
+ function render(){
+  const g=getGame();if(!g)return;
+  ensureDaily(g);
+  const progress=tasks.map(t=>Math.min(t.goal,t.read(g)));
+  const done=progress.filter((v,i)=>v>=tasks[i].goal).length;
+  $('u9DailyCount').textContent=done+'/3';$('u9DailyDate').textContent='Дата обновления: '+u9.date;
+  const list=$('u9DailyList');list.replaceChildren();
+  tasks.forEach((t,i)=>{const card=document.createElement('div');card.className='item';card.style.gridTemplateColumns='minmax(0,1fr)';const v=progress[i];card.innerHTML='<div><strong>'+t.name+'</strong><p>'+t.desc+'</p><div style="height:7px;background:#28324e;border-radius:99px;overflow:hidden;margin:7px 0"><div style="height:100%;width:'+Math.min(100,v/t.goal*100)+'%;background:linear-gradient(90deg,#36d6e8,#9a75ff)"></div></div><small>'+fmt(v)+' / '+fmt(t.goal)+' · награда '+fmt(t.reward)+' лапок · '+t.xp+' XP</small></div>';list.append(card)});
+  $('u9DailyClaim').disabled=u9.claimed||done!==3;
+  $('u9DailyStatus').textContent=u9.claimed?'Сегодняшние награды уже получены.':done===3?'Все задания выполнены! Забирай награды.':'Выполни все 3 задания, чтобы забрать награды.';
+  $('u9EvolutionInfo').textContent='Текущая форма: '+(u9.cosmeticForm+1)+'/6 · жетоны эволюции: '+u9.tokens+'. Основная эволюция питомца: '+safe(g.petEvolution)+'/3.';
+  $('u9EvolveCosmetic').disabled=u9.tokens<3||u9.cosmeticForm>=5;
+  const planets=Array.isArray(window.WORLDS)?window.WORLDS:[];
+  $('u9GalaxyInfo').textContent='Текущий мир: '+safe(g.world+1)+' · '+(planets[g.world]?.name||'Лес лапок')+'. Открытые миры: '+(safe(g.world)+1)+' из '+planets.length+'.';
+  const gl=$('u9GalaxyList');gl.replaceChildren();
+  planets.slice(0,8).forEach((w,i)=>{const x=document.createElement('div');x.className='stat';x.innerHTML='<span>'+w.emoji+' '+w.name+'</span><strong>'+(i<=safe(g.world)?'Открыт':'Закрыт')+'</strong>';gl.append(x)});
+  const level=Math.floor(u9.xp/100)+1,progressXp=u9.xp%100;$('u9PassLevel').textContent=level;$('u9PassInfo').textContent='Опыт: '+u9.xp+' XP · следующий уровень через '+(100-progressXp)+' XP. Получено наград: '+u9.claimedLevels+'.';
+  $('u9PassBar').style.width=progressXp+'%';$('u9PassClaim').disabled=level-1<=u9.claimedLevels;
+  $('u9PassStatus').textContent=level-1>u9.claimedLevels?'Доступна награда уровня '+(u9.claimedLevels+1)+'.':'Продолжай выполнять ежедневные задания.';
+  const unlockedDex=dex.filter(d=>d.ok(g));$('u9DexCount').textContent=unlockedDex.length+'/'+dex.length;$('u9DexInfo').textContent='Открыто записей: '+unlockedDex.length+' из '+dex.length+'.';
+  const dl=$('u9DexList');dl.replaceChildren();dex.forEach(d=>{const open=d.ok(g),x=document.createElement('div');x.className='stat';x.style.padding='9px';x.innerHTML='<span>'+d.emoji+' '+d.name+'</span><strong style="font-size:13px">'+(open?'Открыто':'???')+'</strong>';dl.append(x)});
+  const unlocked=titles.filter(t=>t.ok(g));$('u9TitleCount').textContent=unlocked.length+'/'+titles.length;$('u9TitleInfo').textContent='Открыто титулов: '+unlocked.length+' из '+titles.length+'.';
+  const sel=$('u9TitleSelect'),prev=sel.value;sel.replaceChildren();unlocked.forEach(t=>{const o=document.createElement('option');o.value=t.id;o.textContent=t.name;sel.append(o)});if(unlocked.some(t=>t.id===prev))sel.value=prev;else if(unlocked.some(t=>t.id===u9.equippedTitle))sel.value=u9.equippedTitle;
+  $('u9EquippedTitle').textContent='Текущий титул: '+(titles.find(t=>t.id===u9.equippedTitle)?.name||'Новичок');
+  save();
+ }
+ $('u9DailyClaim').addEventListener('click',()=>{const g=getGame();if(!g||u9.claimed)return;ensureDaily(g);if(!tasks.every(t=>t.read(g)>=t.goal))return;const paws=tasks.reduce((a,t)=>a+t.reward,0);g.paws=Math.min(Number.MAX_SAFE_INTEGER,safe(g.paws)+paws);g.totalEarned=Math.min(Number.MAX_SAFE_INTEGER,safe(g.totalEarned)+paws);u9.xp+=tasks.reduce((a,t)=>a+t.xp,0);u9.tokens+=1;u9.claimed=true;if(typeof window.save==='function')window.save();render();toast('🎁 Ежедневная награда: +'+fmt(paws)+' лапок, +150 XP и 1 жетон!')});
+ $('u9EvolveCosmetic').addEventListener('click',()=>{if(u9.tokens<3||u9.cosmeticForm>=5)return;u9.tokens-=3;u9.cosmeticForm++;save();render();toast('🐉 Открыта новая форма питомца!')});
+ $('u9GoPets').addEventListener('click',()=>window.showMenuPage?.('pets'));
+ $('u9GoGuild').addEventListener('click',()=>window.showMenuPage?.('ultra7'));
+ $('u9GoGalaxy').addEventListener('click',()=>window.showMenuPage?.('adventure'));
+ $('u9TitleEquip').addEventListener('click',()=>{const id=$('u9TitleSelect').value;if(!titles.some(t=>t.id===id&&t.ok(getGame()||{})))return;u9.equippedTitle=id;save();render();toast('🏷️ Титул установлен!')});
+ $('u9PassClaim').addEventListener('click',()=>{const level=Math.floor(u9.xp/100)+1;if(level-1<=u9.claimedLevels)return;const g=getGame();if(!g)return;u9.claimedLevels++;const reward=5000*u9.claimedLevels;g.paws=Math.min(Number.MAX_SAFE_INTEGER,safe(g.paws)+reward);g.totalEarned=Math.min(Number.MAX_SAFE_INTEGER,safe(g.totalEarned)+reward);g.gold=safe(g.gold)+2;if(typeof window.save==='function')window.save();render();toast('🎟️ Награда пропуска: +'+fmt(reward)+' лапок и +2 золота!')});
+ $('u9BossAttack').addEventListener('click',async()=>{const g=getGame();if(!g)return;const b=window.janikUpdate9Online;if(!b?.attack){$('u9BossStatus').textContent='Онлайн-система ещё подключается. Попробуй через пару секунд.';return}const damage=Math.max(1,Math.floor(typeof window.clickGain==='function'?window.clickGain():g.clickPower||1));const btn=$('u9BossAttack');btn.disabled=true;try{const res=await b.attack(damage);$('u9BossStatus').textContent='Урон: '+fmt(damage)+'. Всего побед сообщества: '+safe(res.defeats)+'.';if(res.defeated){const reward=25000;g.paws=safe(g.paws)+reward;g.totalEarned=safe(g.totalEarned)+reward;g.gold=safe(g.gold)+25;if(typeof window.save==='function')window.save();toast('🏆 Мировой босс побеждён! +25 000 лапок и 25 золота!')} }catch(e){$('u9BossStatus').textContent=e.message||'Не удалось ударить босса.'}finally{btn.disabled=false}});
+ function paintBoss(b){if(!b){$('u9BossStatus').textContent='Мировой босс ещё не создан. Первый удар создаст его.';return}if(b.error){$('u9BossStatus').textContent='Ошибка подключения: '+b.error;return}const max=Math.max(1,Number(b.maxHp)||1e9),hp=Math.max(0,Number(b.hp)||0);$('u9BossName').textContent='🌌 Страж галактики · побед сообщества: '+safe(b.defeats);$('u9BossHp').textContent=fmt(hp)+' / '+fmt(max)+' HP';$('u9BossBar').style.width=Math.max(0,Math.min(100,hp/max*100))+'%'}
+ let stopBoss=null;function connectBoss(){const b=window.janikUpdate9Online;if(!b?.watch){setTimeout(connectBoss,800);return}try{stopBoss=b.watch(paintBoss)}catch(e){$('u9BossStatus').textContent='Не удалось подключить мирового босса.'}}
+ window.renderJanikUpdate9=render;
+ window.addEventListener('janik:save',render);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+ setTimeout(()=>{render();connectBoss()},900);
+})();
+</script>
+
 </body></html>
