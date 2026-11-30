@@ -3182,4 +3182,87 @@ $('welcomeStopButton')?.addEventListener('click',async()=>{if(currentUser?.uid!=
 @media(max-width:420px){.friend-card{column-gap:9px;padding:9px}.friend-card-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:7px}.friend-card-action{width:100%!important;min-height:44px;font-size:14px;padding:10px 7px}}
 @media(max-width:340px){.friend-card{grid-template-columns:36px minmax(0,1fr)!important}.friend-card-avatar{width:36px!important;height:36px!important;flex-basis:36px!important}.friend-card-name{font-size:13px}.friend-card-meta{font-size:11px}}
 </style>
+<style id="janik-final-mobile-scroll-and-friends-fix">
+/* Android WebView: restore normal document scrolling on long pages. */
+html, body {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-y !important;
+}
+body {
+  position: static !important;
+  background-attachment: scroll !important;
+}
+.app {
+  height: auto !important;
+  min-height: 100dvh !important;
+  max-height: none !important;
+  overflow: visible !important;
+  touch-action: pan-y !important;
+}
+/* Use flex rather than nested grid tracks: some Android WebViews were
+   collapsing the name column to the width of a single character. */
+.friend-card {
+  display: flex !important;
+  flex-flow: row wrap !important;
+  align-items: center !important;
+  gap: 9px 10px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+.friend-card-avatar {
+  display: inline-grid !important;
+  flex: 0 0 42px !important;
+  width: 42px !important;
+  min-width: 42px !important;
+}
+.friend-card-info {
+  display: block !important;
+  flex: 1 1 calc(100% - 58px) !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: calc(100% - 58px) !important;
+  overflow: visible !important;
+}
+.friend-card-name,
+.friend-card-meta {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  writing-mode: horizontal-tb !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  white-space: normal !important;
+  letter-spacing: normal !important;
+}
+.friend-card-actions {
+  display: flex !important;
+  flex: 1 0 100% !important;
+  flex-flow: row wrap !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  gap: 8px !important;
+}
+.friend-card-action {
+  flex: 1 1 125px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  word-break: normal !important;
+}
+@media (max-width: 420px) {
+  .friend-card-info { flex-basis: calc(100% - 58px) !important; }
+  .friend-card-actions { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 340px) {
+  .friend-card-avatar { flex-basis: 36px !important; width: 36px !important; min-width: 36px !important; }
+  .friend-card-info { flex-basis: calc(100% - 52px) !important; max-width: calc(100% - 52px) !important; }
+}
+</style>
 </body></html>
