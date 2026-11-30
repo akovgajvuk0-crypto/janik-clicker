@@ -1253,7 +1253,7 @@ button,input,select,textarea{max-width:100%;min-width:0}
 </div>
 </section>
 
-<div class="footer">ЖАНИК CLICKER ULTRA 7.0 MEGA UPDATE 🌌 · Android Edition · Автосохранение · 58 миров · Башня боссов · Супер-престиж</div></main><div class="chest-overlay" id="chestOverlay" role="dialog" aria-modal="true" aria-label="Открытие сундука">
+<div class="footer">JANIK: ИМПЕРИЯ ЛАПОК · NOVEX Games · Android Edition · Автосохранение</div></main><div class="chest-overlay" id="chestOverlay" role="dialog" aria-modal="true" aria-label="Открытие сундука">
  <div class="chest-modal">
   <div class="chest-sparkles" id="chestSparkles">✦ ✧ ✦</div>
   <div class="chest-stage">
@@ -2496,7 +2496,17 @@ function avatarNode(value,size=28){const wrap=document.createElement('span');wra
 
 // Friends: поиск по уникальному нику, заявки и принятые связи.
 let stopFriendRequests=null,stopFriendships=null,friendshipCache={};
-function friendCard(profile,actions=[]){const card=document.createElement('div');card.dataset.profileUid=profile.uid||'';card.style.cursor='pointer';card.title='Открыть профиль игрока';card.style.cssText='display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:13px;background:#11182b66';card.append(avatarNode(profile.avatar||'🐱',42));const info=document.createElement('div');info.style.cssText='min-width:0;flex:1';const name=document.createElement('strong');name.textContent=profile.name||'Игрок';const meta=document.createElement('div');meta.style.cssText='font-size:11px;color:var(--muted);margin-top:3px';meta.textContent='🐾 '+Number(profile.paws||0).toLocaleString('ru-RU')+' · 💛 '+Number(profile.gold||0).toLocaleString('ru-RU');info.append(name,meta);card.append(info);if(profile.uid){card.addEventListener('click',()=>openPlayerProfile(profile.uid));}actions.forEach(a=>{const b=document.createElement('button');b.type='button';b.className='btn'+(a.danger?' danger':'');b.textContent=a.label;b.addEventListener('click',e=>{e.stopPropagation();a.run()});card.append(b)});return card}
+function friendCard(profile,actions=[]){
+ const card=document.createElement('div');card.className='friend-card';card.dataset.profileUid=profile.uid||'';card.title='Открыть профиль игрока';
+ const avatar=avatarNode(profile.avatar||'🐱',42);avatar.classList.add('friend-card-avatar');card.append(avatar);
+ const info=document.createElement('div');info.className='friend-card-info';
+ const name=document.createElement('strong');name.className='friend-card-name';name.textContent=profile.name||'Игрок';
+ const meta=document.createElement('div');meta.className='friend-card-meta';meta.textContent='🐾 '+Number(profile.paws||0).toLocaleString('ru-RU')+' · 💛 '+Number(profile.gold||0).toLocaleString('ru-RU');
+ info.append(name,meta);card.append(info);
+ if(actions.length){const actionBox=document.createElement('div');actionBox.className='friend-card-actions';actions.forEach(a=>{const b=document.createElement('button');b.type='button';b.className='btn friend-card-action'+(a.danger?' danger':'');b.textContent=a.label;b.addEventListener('click',e=>{e.stopPropagation();a.run()});actionBox.append(b)});card.append(actionBox)}
+ if(profile.uid){card.addEventListener('click',()=>openPlayerProfile(profile.uid));card.style.cursor='pointer'}
+ return card;
+}
 function openPlayerProfile(uid){
  const modal=$('playerProfileModal'),content=$('playerProfileContent');if(!modal||!content||!uid)return;
  content.textContent='Загружаем профиль…';modal.hidden=false;modal.style.display='flex';
@@ -3159,4 +3169,17 @@ $('welcomeStopButton')?.addEventListener('click',async()=>{if(currentUser?.uid!=
   <div id="playerProfileContent" style="clear:both;padding-top:8px"></div>
  </section>
 </div>
+
+<style id="janik-mobile-friends-fix">
+/* Friend cards use a two-column grid so global .btn flex rules cannot squeeze text into one letter per line. */
+.friend-card{display:grid!important;grid-template-columns:42px minmax(0,1fr)!important;align-items:center;column-gap:10px;row-gap:9px;width:100%;min-width:0;padding:10px;border:1px solid var(--line);border-radius:13px;background:#11182b66;overflow:hidden}
+.friend-card-avatar{grid-column:1;grid-row:1;min-width:0}
+.friend-card-info{grid-column:2;grid-row:1;min-width:0;width:100%;overflow:hidden}
+.friend-card-name{display:block;max-width:100%;font-size:14px;line-height:1.35;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+.friend-card-meta{max-width:100%;font-size:12px;line-height:1.45;color:var(--muted);margin-top:4px;white-space:normal;overflow-wrap:anywhere}
+.friend-card-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;width:100%;min-width:0}
+.friend-card-action{flex:1 1 125px!important;min-width:0!important;width:auto!important;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.25;padding:11px 9px}
+@media(max-width:420px){.friend-card{column-gap:9px;padding:9px}.friend-card-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:7px}.friend-card-action{width:100%!important;min-height:44px;font-size:14px;padding:10px 7px}}
+@media(max-width:340px){.friend-card{grid-template-columns:36px minmax(0,1fr)!important}.friend-card-avatar{width:36px!important;height:36px!important;flex-basis:36px!important}.friend-card-name{font-size:13px}.friend-card-meta{font-size:11px}}
+</style>
 </body></html>
