@@ -3777,12 +3777,20 @@ button:active,.menu-btn:active,.setting-choice:active{transform:scale(.965);filt
   save();paint();
  }
  function tap(){if(!data.active||data.taps>=4)return;data.taps++;const tapCat=$('kotoRevealTap');if(tapCat){tapCat.classList.remove('koto-hit');void tapCat.offsetWidth;tapCat.classList.add('koto-hit');setTimeout(()=>tapCat.classList.remove('koto-hit'),620);}const ring=$('kotoRevealOverlay').querySelector('.koto-reveal-ring');if(ring){ring.classList.remove('pulse');void ring.offsetWidth;ring.classList.add('pulse');setTimeout(()=>ring.classList.remove('pulse'),700);}const r=tiers[data.tier];if(data.tier<4&&Math.random()*100<r.up){data.tier++;const nr=tiers[data.tier];$('kotoHint').textContent='✨ РЕДКОСТЬ ПОВЫШЕНА: '+nr.name+'!';const ov=$('kotoRevealOverlay');if(ov){ov.classList.remove('koto-tier-up');void ov.offsetWidth;ov.classList.add('koto-tier-up');setTimeout(()=>ov.classList.remove('koto-tier-up'),650);}}else{$('kotoHint').textContent=data.taps===4?'Последний удар! Забираем награду…':'Пока без повышения. Попробуй ещё!';}paint();if(data.taps>=4){$('kotoRevealOverlay').classList.add('koto-finish');setTimeout(reward,1050)}save();}
- function reward(){if(!data.active)return;$('kotoRevealOverlay').classList.remove('koto-finish');$('kotoRevealOverlay').classList.add('koto-show-reward');$('kotoRevealTap').style.display='none';$('kotoRevealRarity').style.display='none';$('kotoRevealProgress').style.display='none';$('kotoRevealCaption').style.display='none';$('kotoRevealDots').style.display='none';const tier=data.tier,rar=tiers[tier];const petChance=[12,20,30,42,58][tier],roll=Math.random()*100;let lines=[];
-  if(roll<petChance){const pick=petPool[Math.floor(Math.random()*petPool.length)],map=[1,2,3,4,5],id='kotopet_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7);const rr=map[tier];const pet={id,name:pick[0],emoji:pick[1],rarity:rr,level:1,click:[.05,.08,.13,.19,.25][tier],auto:[.055,.09,.14,.2,.28][tier]};if(window.state){window.state.godPets=Array.isArray(window.state.godPets)?window.state.godPets:[];window.state.godPets.push(pet);window.state.godPets=window.state.godPets.slice(-500)}lines.push('🐾 Питомец: '+pick[1]+' '+pick[0]);}
+ function reward(){if(!data.active)return;$('kotoRevealOverlay').classList.remove('koto-finish');$('kotoRevealOverlay').classList.add('koto-show-reward');$('kotoRevealTap').style.display='none';$('kotoRevealRarity').style.display='none';$('kotoRevealProgress').style.display='none';$('kotoRevealCaption').style.display='none';$('kotoRevealDots').style.display='none';const tier=data.tier,rar=tiers[tier];const petChance=[12,20,30,42,58][tier],roll=Math.random()*100;let lines=[];let rewardVisual='🐾';
+  if(roll<petChance){const pick=petPool[Math.floor(Math.random()*petPool.length)],map=[1,2,3,4,5],id='kotopet_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7);const rr=map[tier];const pet={id,name:pick[0],emoji:pick[1],rarity:rr,level:1,click:[.05,.08,.13,.19,.25][tier],auto:[.055,.09,.14,.2,.28][tier]};if(window.state){window.state.godPets=Array.isArray(window.state.godPets)?window.state.godPets:[];window.state.godPets.push(pet);window.state.godPets=window.state.godPets.slice(-500)}rewardVisual=pick[1]||'🐱';lines.push('🐾 Питомец: '+pick[1]+' '+pick[0]);}
   else{const paw=[1800,5500,16000,60000,250000][tier]*(.75+Math.random()*.5),gold=[1,3,7,18,55][tier];if(window.state){window.state.paws=Math.min(1e300,(Number(window.state.paws)||0)+Math.floor(paw));window.state.totalEarned=(Number(window.state.totalEarned)||0)+Math.floor(paw);window.state.gold=(Number(window.state.gold)||0)+gold}lines.push('🐾 +'+fmt(paw)+' лапок');lines.push('💛 +'+gold+' золотых лапок');}
   const resourceCount=1+Math.floor(Math.random()*(tier+2));const chosen=resourceDefs[Math.floor(Math.random()*resourceDefs.length)];const amount=resourceCount*[1,3,7,15,35][tier];data.resources[chosen[0]]=(data.resources[chosen[0]]||0)+amount;lines.push(chosen[1]+' +'+fmt(amount));
   if(Math.random()<.22+tier*.1){const extra=resourceDefs[Math.floor(Math.random()*resourceDefs.length)];const n=1+Math.floor(Math.random()*([2,5,12,25,60][tier]));data.resources[extra[0]]=(data.resources[extra[0]]||0)+n;lines.push(extra[1]+' +'+fmt(n));}
-  data.opened++;data.active=false;data.taps=0;$('kotoHint').textContent='Награда получена! Можешь открыть следующий котодроп.';$('kotoStatus').innerHTML='<b style="color:'+rar.color+'">'+rar.emoji+' '+rar.name+' котодроп открыт!</b><br>'+lines.join('<br>');$('kotoRevealProgress').textContent='КОТОДРОП ОТКРЫТ!';$('kotoRevealResult').textContent=lines.join(' · ');$('kotoRevealClose').style.display='inline-block';save();paint();if(window.state){if($('paws'))$('paws').textContent=fmt(window.state.paws||0);if($('gold'))$('gold').textContent=fmt(window.state.gold||0)}if(typeof window.toast==='function')window.toast(rar.emoji+' Котодроп: '+rar.name+'!');try{document.querySelector('.menu-btn[data-page="pets"]')?.setAttribute('data-koto-refresh','1');}catch(e){} }
+  data.opened++;data.active=false;data.taps=0;$('kotoHint').textContent='Награда получена! Можешь открыть следующий котодроп.';$('kotoStatus').innerHTML='<b style="color:'+rar.color+'">'+rar.emoji+' '+rar.name+' котодроп открыт!</b><br>'+lines.join('<br>');$('kotoRevealProgress').textContent='КОТОДРОП ОТКРЫТ!';$('kotoRevealResult').textContent=lines.join(' · ');const rewardGraphic=document.querySelector('.koto-reward-graphic');if(rewardGraphic){
+    const gotPet=lines.some(x=>x.startsWith('🐾 Питомец:'));
+    rewardGraphic.classList.toggle('is-pet',gotPet);
+    rewardGraphic.classList.toggle('is-paws',!gotPet);
+    if(gotPet){rewardGraphic.textContent=rewardVisual;}
+    else{
+      rewardGraphic.innerHTML='<svg class="koto-reward-paw-svg" viewBox="0 0 180 180" aria-label="Золотая лапка" role="img"><defs><linearGradient id="rewardPawGold" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#fffbd0"/><stop offset=".35" stop-color="#ffe45b"/><stop offset=".72" stop-color="#f6a900"/><stop offset="1" stop-color="#b85b00"/></linearGradient><linearGradient id="rewardPawShine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff2a1"/></linearGradient></defs><g fill="url(#rewardPawGold)" stroke="#9c4c00" stroke-width="4" stroke-linejoin="round"><ellipse cx="43" cy="57" rx="17" ry="23" transform="rotate(-27 43 57)"/><ellipse cx="82" cy="34" rx="17" ry="23" transform="rotate(-8 82 34)"/><ellipse cx="124" cy="43" rx="17" ry="23" transform="rotate(18 124 43)"/><ellipse cx="151" cy="77" rx="16" ry="22" transform="rotate(34 151 77)"/><path d="M37 112 C42 88 64 77 91 83 C119 88 143 109 141 132 C139 151 117 153 99 143 C80 133 68 151 51 145 C34 139 30 127 37 112Z"/></g><path d="M48 112 C59 93 79 90 98 96" fill="none" stroke="url(#rewardPawShine)" stroke-width="7" stroke-linecap="round" opacity=".8"/></svg>';
+    }
+  }$('kotoRevealClose').style.display='inline-block';save();paint();if(window.state){if($('paws'))$('paws').textContent=fmt(window.state.paws||0);if($('gold'))$('gold').textContent=fmt(window.state.gold||0)}if(typeof window.toast==='function')window.toast(rar.emoji+' Котодроп: '+rar.name+'!');try{document.querySelector('.menu-btn[data-page="pets"]')?.setAttribute('data-koto-refresh','1');}catch(e){} }
  // Delegated handler survives shop rerenders and late-created UI.
  document.addEventListener('click',ev=>{const b=ev.target instanceof Element?ev.target.closest('#kotoOpenBtn'):null;if(b){ev.preventDefault();ev.stopPropagation();try{start()}catch(err){console.error('Kotodrop open error:',err);const st=$('kotoStatus');if(st)st.textContent='Ошибка открытия котодропа. Закрой и снова открой магазин.';}}},true);
  $('kotoTap')?.addEventListener('click',tap);
@@ -3791,7 +3799,21 @@ button:active,.menu-btn:active,.setting-choice:active{transform:scale(.965);filt
    const target=ev.target instanceof Element?ev.target.closest('#kotoRevealTap'):null;
    if(target){ev.preventDefault();tap();}
  });
- $('kotoRevealClose')?.addEventListener('click',()=>{$('kotoRevealOverlay').classList.remove('open');$('kotoRevealOverlay').setAttribute('aria-hidden','true');paint();});
+ // Delegated close handler: the reveal overlay is placed after this script,
+ // so a direct querySelector at initialization returns null. Delegation works
+ // when the user taps the button after the overlay has been parsed.
+ document.addEventListener('click',ev=>{
+   const closeButton=ev.target instanceof Element?ev.target.closest('#kotoRevealClose'):null;
+   if(!closeButton)return;
+   ev.preventDefault();
+   ev.stopPropagation();
+   const overlay=$('kotoRevealOverlay');
+   if(overlay){
+     overlay.classList.remove('open','koto-show-reward','koto-finish','koto-tier-up');
+     overlay.setAttribute('aria-hidden','true');
+   }
+   paint();
+ });
  $('kotoDailyBtn')?.addEventListener('click',()=>{if(Date.now()-data.lastDaily<86400000)return;data.lastDaily=Date.now();data.count++;save();paint();$('kotoStatus').textContent='🎁 Ежедневный котодроп добавлен!';});
  $('kotoBuyBtn')?.addEventListener('click',()=>{if(!window.state||window.state.paws<2500){window.toast?.('Нужно 2 500 лапок для покупки котодропа.');return}window.state.paws-=2500;data.count++;save();paint();if($('paws'))$('paws').textContent=fmt(window.state.paws||0);$('kotoStatus').textContent='🛒 Куплен один котодроп за 2 500 лапок!';});
  window.addEventListener('janik:save',()=>{if(window.state){window.state.kotoDrops=data.count;window.state.kotoResources=data.resources;window.state.kotoOpened=data.opened;window.state.kotoLastDaily=data.lastDaily}});
@@ -3801,6 +3823,7 @@ button:active,.menu-btn:active,.setting-choice:active{transform:scale(.965);filt
 </script>
 
 <div class="koto-reveal-overlay" id="kotoRevealOverlay" aria-hidden="true">
+ <div class="koto-reveal-rays" aria-hidden="true"></div>
  <div class="koto-reveal-pattern"></div>
  <div class="koto-reveal-ring" aria-hidden="true"></div>
  <div class="koto-reveal-content">
@@ -3818,6 +3841,12 @@ button:active,.menu-btn:active,.setting-choice:active{transform:scale(.965);filt
      <path d="M36 94 L30 24 Q29 7 45 18 L100 57 Q130 43 160 57 L215 18 Q231 7 230 26 L224 99 Q247 130 225 173 Q199 222 130 225 Q61 222 35 173 Q13 130 36 94Z" fill="#754313" opacity=".55" transform="translate(0 8)"/>
      <path d="M36 90 L30 22 Q29 5 45 16 L100 54 Q130 40 160 54 L215 16 Q231 5 230 24 L224 95 Q247 126 225 169 Q199 218 130 221 Q61 218 35 169 Q13 126 36 90Z" fill="url(#kotoFur3d)" stroke="#49301b" stroke-width="8" stroke-linejoin="round"/>
      <path d="M43 32 L88 66 L50 88Z M217 32 L172 66 L210 88Z" fill="url(#kotoEar3d)" stroke="#49301b" stroke-width="4" stroke-linejoin="round"/>
+     <!-- Static bevel and curved reflections give the drop a molded, rounded body rather than a flat sticker. -->
+     <path d="M38 91 Q37 55 68 51 Q93 44 112 56 M148 56 Q184 43 211 75" fill="none" stroke="#fff8d8" stroke-width="7" stroke-linecap="round" opacity=".72"/>
+     <path d="M30 118 Q22 159 51 190 Q77 220 128 224" fill="none" stroke="#5b310d" stroke-width="8" stroke-linecap="round" opacity=".5"/>
+     <path d="M222 112 Q237 153 207 190 Q181 216 135 222" fill="none" stroke="#fff0ad" stroke-width="5" stroke-linecap="round" opacity=".48"/>
+     <path d="M55 91 Q64 70 95 69" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+     <ellipse cx="130" cy="195" rx="54" ry="13" fill="#8b4b12" opacity=".12"/>
      <path d="M47 29 L83 60 L53 72Z M213 29 L177 60 L207 72Z" fill="#fff" opacity=".35"/>
      <path d="M43 93 Q45 43 111 53 Q161 40 211 93 Q231 141 205 177 Q174 211 130 211 Q73 209 48 170 Q29 132 43 93Z" fill="url(#kotoShine3d)" pointer-events="none"/>
      <ellipse cx="91" cy="118" rx="11" ry="16" fill="#241b16"/><ellipse cx="169" cy="118" rx="11" ry="16" fill="#241b16"/>
@@ -3830,9 +3859,9 @@ button:active,.menu-btn:active,.setting-choice:active{transform:scale(.965);filt
    </span>
   </button>
   <div class="koto-reveal-progress" id="kotoRevealProgress">НАЖМИ НА КОТОДРОП</div>
-  <div class="koto-reveal-caption">ВЕРОЯТНОСТЬ ПОВЫШЕНИЯ РЕДКОСТИ</div>
+  <div class="koto-reveal-caption" id="kotoRevealCaption">ВЕРОЯТНОСТЬ ПОВЫШЕНИЯ РЕДКОСТИ</div>
   <div class="koto-reveal-dots" id="kotoRevealDots"><i>?</i><i></i><i></i><i></i></div>
-  <div class="koto-reward-graphic" aria-hidden="true">🐾</div>
+  <div class="koto-reward-graphic" aria-hidden="true"><span>🪙</span><span>🪙</span><span>🪙</span><span>🪙</span><span>🪙</span><span>🪙</span></div>
   <div class="koto-reveal-result" id="kotoRevealResult"></div>
   <button class="koto-reveal-close" id="kotoRevealClose" type="button">ЗАБРАТЬ НАГРАДУ</button>
  </div>
@@ -3932,4 +3961,124 @@ button:active,.menu-btn:active,.setting-choice:active{transform:scale(.965);filt
 #kotoStage,
 .koto-stage { display:none !important; }
 </style>
-\n</body></html>
+\n
+<style id="janik-kotodrop-video-match-v2">
+/* Reference-video composition: vivid blue patterned field, white halo, radial flash and reward burst. */
+.koto-reveal-overlay{background:radial-gradient(ellipse at 50% 46%,#1685ff 0%,#0861d6 54%,#03429f 100%)!important;}
+.koto-reveal-pattern{opacity:1!important;background:
+ radial-gradient(circle at 50% 47%,#ffffff26 0 2px,transparent 3px),
+ repeating-conic-gradient(from -8deg at 50% 48%,#ffffff20 0deg 5deg,transparent 5deg 15deg),
+ radial-gradient(circle at 50% 48%,#58baff55 0%,transparent 55%),
+ radial-gradient(circle at 20% 20%,#ffffff12 0 18px,transparent 19px),
+ radial-gradient(circle at 80% 75%,#ffffff12 0 21px,transparent 22px);
+ background-size:100% 100%,100% 100%,100% 100%,150px 140px,180px 160px!important;}
+.koto-reveal-pattern:after{content:"🐾　🐾　🐾　🐾　🐾　🐾"!important;color:#001f6230!important;font-size:clamp(28px,7vw,72px)!important;letter-spacing:14px!important;}
+.koto-reveal-rays{position:absolute;inset:-35%;z-index:0;pointer-events:none;opacity:.38;
+ background:repeating-conic-gradient(from 0deg at 50% 50%,#fff 0deg 2deg,transparent 2deg 13deg);
+ mask-image:radial-gradient(circle at center,transparent 0 17%,#000 38%,transparent 72%);
+ animation:kotoRaysRotate 24s linear infinite;}
+.koto-reveal-ring{width:min(66vw,48vh,480px)!important;border:7px solid #fff!important;opacity:.9!important;
+ transform:translate(-50%,-50%) scale(1)!important;box-shadow:0 0 15px #fff,0 0 34px #fff,0 0 72px #bdeaff!important;
+ animation:kotoHaloBreathe 1.65s ease-in-out infinite;}
+.koto-reveal-ring.pulse{animation:kotoRingPulse .68s cubic-bezier(.12,.7,.2,1)!important;}
+.koto-reveal-content{width:min(100%,760px);gap:clamp(7px,1.4vh,14px)!important;}
+.koto-reveal-rarity{font-size:clamp(27px,6vw,52px)!important;font-style:italic!important;letter-spacing:.5px!important;
+ text-shadow:0 3px 0 #163d79,0 0 12px #fff!important;}
+.koto-reveal-object{width:min(52vw,min(43vh,360px))!important;filter:drop-shadow(0 10px 12px #001c5a88)!important;animation:kotoVideoIdle 2.4s ease-in-out infinite!important;}
+.koto-cat-drop svg{filter:drop-shadow(0 0 10px #fff9)!important;}
+.koto-reveal-object.koto-hit{animation:kotoVideoHit .58s cubic-bezier(.18,.82,.22,1)!important;}
+.koto-reveal-object.koto-hit .koto-cat-drop svg{animation:kotoVideoSpin .58s cubic-bezier(.18,.82,.22,1)!important;}
+.koto-reveal-overlay.koto-tier-up .koto-reveal-rays{animation:kotoRaysBurst .65s ease!important;}
+.koto-reveal-overlay.koto-tier-up .koto-reveal-ring{animation:kotoHaloBurst .65s ease!important;}
+.koto-reveal-dots{gap:9px!important;margin-top:3px!important;}
+.koto-reveal-dots i{width:clamp(12px,2.4vw,20px)!important;height:clamp(12px,2.4vw,20px)!important;min-width:0!important;
+ background:#062f78!important;border:2px solid #bde8ff!important;box-shadow:0 1px 5px #001d54!important;font-size:0!important;}
+.koto-reveal-dots i.done{background:#fff!important;box-shadow:0 0 12px #fff,0 0 24px #aeeaff!important;transform:scale(1.25)!important;}
+.koto-reveal-overlay.koto-finish .koto-reveal-object{animation:kotoCatDisappear .85s cubic-bezier(.5,0,.8,.2) forwards!important;}
+.koto-reveal-overlay.koto-finish .koto-reveal-rays{animation:kotoRaysBurst .85s ease forwards!important;}
+.koto-reveal-overlay.koto-finish .koto-reveal-ring{animation:kotoFinishFlash .85s ease forwards!important;}
+.koto-reveal-overlay.koto-show-reward{background:radial-gradient(circle at 50% 48%,#1685ff 0%,#0754bd 70%,#03347e 100%)!important;}
+.koto-reveal-overlay.koto-show-reward .koto-reveal-pattern{opacity:.55!important;}
+.koto-reveal-overlay.koto-show-reward .koto-reveal-rays{opacity:.75;animation:kotoRaysReward 8s linear infinite;}
+.koto-reward-graphic{width:min(82vw,410px);height:clamp(150px,34vh,270px);display:none;position:relative;align-items:center;justify-content:center;gap:0!important;
+ font-size:clamp(54px,12vw,100px)!important;line-height:1;filter:drop-shadow(0 12px 8px #001b4d99)!important;}
+.koto-reveal-overlay.koto-show-reward .koto-reward-graphic{display:flex!important;animation:kotoCoinPileIn .8s cubic-bezier(.12,.8,.2,1) both!important;}
+.koto-reward-graphic span{position:absolute;animation:kotoCoinBounce .85s ease both;}
+.koto-reward-graphic span:nth-child(1){transform:translate(-75px,42px) rotate(-12deg);animation-delay:.02s}
+.koto-reward-graphic span:nth-child(2){transform:translate(-28px,8px) rotate(8deg);animation-delay:.08s}
+.koto-reward-graphic span:nth-child(3){transform:translate(24px,40px) rotate(-7deg);animation-delay:.14s}
+.koto-reward-graphic span:nth-child(4){transform:translate(72px,6px) rotate(12deg);animation-delay:.2s}
+.koto-reward-graphic span:nth-child(5){transform:translate(-5px,-48px) rotate(-4deg);animation-delay:.26s}
+.koto-reward-graphic span:nth-child(6){transform:translate(12px,82px) rotate(5deg);animation-delay:.32s}
+.koto-reward-graphic.is-pet{font-size:clamp(100px,25vw,190px)!important;}
+.koto-reveal-overlay.koto-show-reward .koto-reveal-result{font-size:clamp(16px,4vw,24px)!important;font-weight:900!important;text-shadow:0 2px 4px #002b69!important;}
+.koto-reveal-overlay.koto-show-reward .koto-reveal-close{border-radius:999px!important;padding:13px 28px!important;background:linear-gradient(#fff,#dceeff)!important;color:#06459c!important;
+ box-shadow:0 5px 0 #003a84,0 0 22px #fff8!important;font-size:clamp(15px,3.8vw,20px)!important;}
+@keyframes kotoRaysRotate{to{transform:rotate(360deg)}}
+@keyframes kotoRaysBurst{0%{opacity:.25;transform:scale(.6) rotate(0)}35%{opacity:1;transform:scale(1.18) rotate(12deg)}100%{opacity:.3;transform:scale(1.5) rotate(24deg)}}
+@keyframes kotoRaysReward{to{transform:rotate(360deg)}}
+@keyframes kotoHaloBreathe{0%,100%{opacity:.7;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
+@keyframes kotoHaloBurst{0%{opacity:.7;transform:translate(-50%,-50%) scale(.8)}40%{opacity:1;transform:translate(-50%,-50%) scale(1.28)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.55)}}
+@keyframes kotoVideoIdle{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.025)}}
+@keyframes kotoCoinPileIn{0%{opacity:0;transform:scale(.18) rotate(-14deg)}55%{opacity:1;transform:scale(1.12) rotate(4deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes kotoCoinBounce{0%{opacity:0;translate:0 70px;scale:.35}65%{opacity:1;scale:1.15}100%{opacity:1;scale:1}}
+@media(prefers-reduced-motion:reduce){.koto-reveal-rays,.koto-reveal-ring,.koto-reward-graphic span{animation:none!important}}
+</style>
+
+<style id="janik-kotodrop-performance-optimization">
+/* Mobile GPU-friendly pass: preserve the video-like sequence without costly full-screen effects. */
+.koto-reveal-overlay{contain:layout paint;isolation:isolate;}
+.koto-reveal-pattern{background-image:
+ radial-gradient(circle at 50% 48%,#ffffff20 0 2px,transparent 3px),
+ radial-gradient(circle at 50% 48%,#58baff38 0%,transparent 55%),
+ radial-gradient(circle at 20% 20%,#ffffff0d 0 18px,transparent 19px),
+ radial-gradient(circle at 80% 75%,#ffffff0d 0 21px,transparent 22px)!important;
+ background-size:100% 100%,100% 100%,150px 140px,180px 160px!important;}
+/* Static rays avoid continuously repainting a huge conic-gradient layer. */
+.koto-reveal-rays{animation:none!important;opacity:.22!important;inset:-12%!important;
+ background:repeating-conic-gradient(from 0deg at 50% 50%,#ffffffaa 0deg 1deg,transparent 1deg 18deg)!important;
+ mask-image:radial-gradient(circle at center,transparent 0 20%,#000 43%,transparent 70%)!important;}
+.koto-reveal-overlay.koto-tier-up .koto-reveal-rays,
+.koto-reveal-overlay.koto-finish .koto-reveal-rays{animation:kotoRaysBurst .55s ease both!important;}
+.koto-reveal-overlay.koto-show-reward .koto-reveal-rays{animation:none!important;opacity:.28!important;}
+.koto-reveal-ring{box-shadow:0 0 12px #fff,0 0 26px #bdeaff!important;will-change:transform,opacity;}
+.koto-reveal-object,.koto-cat-drop svg,.koto-reward-graphic,.koto-reward-graphic span{backface-visibility:hidden;-webkit-backface-visibility:hidden;}
+.koto-reveal-object{filter:none!important;will-change:transform,opacity;}
+.koto-cat-drop svg{filter:none!important;will-change:transform;}
+.koto-reward-graphic{filter:none!important;will-change:transform,opacity;}
+.koto-reward-graphic span{will-change:transform,opacity;}
+.koto-reveal-dots i,.koto-reveal-dots i.done{box-shadow:0 1px 4px #001d54!important;}
+.koto-reveal-dots i.done{transform:scale(1.12)!important;}
+/* Avoid keeping animation layers alive after the opening sequence. */
+.koto-reveal-overlay:not(.open) .koto-reveal-ring,
+.koto-reveal-overlay:not(.open) .koto-reveal-object,
+.koto-reveal-overlay:not(.open) .koto-reveal-rays{animation:none!important;}
+@media(max-width:600px){
+ .koto-reveal-ring{border-width:5px!important;}
+ .koto-reveal-content{gap:8px!important;}
+ .koto-reveal-overlay.koto-show-reward .koto-reveal-rays{opacity:.16!important;}
+}
+@media(prefers-reduced-motion:reduce){.koto-reveal-rays,.koto-reveal-ring,.koto-reveal-object,.koto-reward-graphic span{animation:none!important;}}
+</style>
+<style id="janik-kotodrop-solid-volume-pass">
+/* Extra molded depth: bevel highlights, rounded body lighting and a grounded contact shadow. */
+.koto-cat-drop{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 88%,#001b4d38 0 16%,transparent 55%),radial-gradient(ellipse at 48% 48%,var(--koto-glow) 0%,transparent 68%)!important;}
+.koto-cat-drop svg{overflow:visible;transform:rotateY(-13deg) rotateX(7deg) translateY(-2px)!important;}
+.koto-cat-drop svg path[fill="url(#kotoFur3d)"]{stroke:#49301b;stroke-width:7;paint-order:stroke fill;}
+.koto-reveal-object{perspective:1100px!important;}
+.koto-reveal-object.koto-hit .koto-cat-drop svg{transform-style:preserve-3d;}
+</style>
+</body></html>
+
+/* Reward reveal: show the actual main reward, centered inside the halo. */
+.koto-reward-graphic{width:clamp(150px,38vw,230px)!important;height:clamp(150px,38vw,230px)!important;flex:0 0 auto!important;border-radius:50%;display:none;align-items:center;justify-content:center;position:relative;background:radial-gradient(circle at 32% 24%,#fff9d8 0%,#ffe47a 13%,#f4a91d 47%,#b85c08 78%,#713500 100%);border:7px solid #fff4bf;box-shadow:inset 0 5px 10px #fff9, inset 0 -12px 18px #71380099,0 0 0 5px #ffd65b,0 0 30px 12px #fff5a8aa,0 12px 22px #00275d99;font-size:clamp(78px,21vw,128px)!important;line-height:1;text-shadow:0 5px 0 #8e4a0b,0 8px 14px #48240099;z-index:2}
+.koto-reveal-overlay.koto-show-reward .koto-reward-graphic{display:flex!important;animation:kotoRewardPop .65s cubic-bezier(.12,.8,.2,1) forwards!important}
+.koto-reward-graphic.is-pet{background:radial-gradient(circle at 30% 20%,#fff 0%,#f5eaff 18%,#b77bff 60%,#5426a4 100%);border-color:#f5dcff;box-shadow:inset 0 5px 12px #fff9,inset 0 -12px 18px #37106c88,0 0 0 5px #d4a3ff,0 0 34px 14px #dcaaffaa,0 12px 22px #00275d99}
+.koto-reward-graphic.is-paws{background:radial-gradient(circle at 30% 20%,#fff8df 0%,#ffdc6b 22%,#e99716 64%,#8c4300 100%)}
+.koto-reveal-overlay.koto-show-reward .koto-reveal-content{gap:14px!important}
+
+<style>
+.koto-reward-graphic.is-paws{font-size:0!important;color:transparent!important;text-shadow:none!important}
+.koto-reward-paw-svg{width:78%;height:78%;overflow:visible;filter:drop-shadow(0 8px 5px #71350088);animation:kotoPawShine 2.4s ease-in-out infinite alternate}
+@keyframes kotoPawShine{from{transform:translateY(2px) scale(.98)}to{transform:translateY(-3px) scale(1.03)}}
+</style>
