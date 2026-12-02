@@ -789,7 +789,7 @@ button,input,select,textarea{max-width:100%;min-width:0}
 .menu-page,.panel,.stat,.item,.menu-btn{min-width:0;overflow-wrap:anywhere}
 @media(max-width:420px){.menu-panel{grid-template-columns:repeat(2,minmax(0,1fr))}.menu-btn{min-width:0}.menu-label,.menu-sub{overflow-wrap:anywhere}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.btn{white-space:normal;overflow-wrap:anywhere}}
 </style>
-</head><body><main class="app"><header class="top"><div class="brand"><div class="logo">🐈</div><div><h1>Janik: <span style="color:#a78bfa">Империя Лапок</span></h1><p>ТВОЯ ИМПЕРИЯ. ТВОИ ПРАВИЛА. ТВОИ ЛАПКИ!</p></div></div><div class="pills"><div class="pill" id="saveState">● автосохранение</div><button class="pill" id="onlineAccountLogout" type="button" hidden>☁️ Выйти</button><button class="pill" id="soundToggle" aria-pressed="false">🔇 Звук: выкл.</button><button class="pill" id="musicToggle" aria-pressed="false">🎵 Музыка: выкл.</button></div></header><section id="globalEventBanner" hidden aria-live="polite" style="margin:0 0 12px;padding:14px;border:1px solid #6b5cff;border-radius:16px;background:linear-gradient(110deg,#182b55,#3a205c);box-shadow:0 8px 28px #4b3aff33"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:28px">🎉</span><div style="min-width:0;flex:1"><strong id="globalEventTitle" style="display:block;font-size:15px">Глобальное событие</strong><span id="globalEventDescription" style="display:block;color:#d7dcff;font-size:12px;margin-top:3px;overflow-wrap:anywhere"></span></div><strong id="globalEventMultiplier" style="font-size:20px;color:#ffe58a;white-space:nowrap">×2</strong></div><div id="globalEventTime" style="font-size:11px;color:#c4cafa;margin-top:8px"></div></section><section class="panel" id="onlinePanel" style="margin:0 0 12px;padding:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><strong>☁️ Janik Online</strong><span id="onlineStatus" style="font-size:12px;color:#a1a9d1">Не выполнен вход</span></div><div id="authControls" style="display:grid;gap:8px;margin-top:10px"><input id="onlineEmail" type="email" autocomplete="email" placeholder="Электронная почта" style="padding:11px;border-radius:10px;border:1px solid #414b83;background:#0c1120;color:#f5f7ff"><input id="onlinePassword" type="password" autocomplete="current-password" placeholder="Пароль (минимум 6 символов)" style="padding:11px;border-radius:10px;border:1px solid #414b83;background:#0c1120;color:#f5f7ff"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="onlineRegister" type="button">Регистрация</button><button class="btn" id="onlineLogin" type="button">Войти</button><button class="btn" id="novexEmailLink" type="button">🆔 NOVEX ID · вход по почте</button><button class="btn danger" id="onlineLogout" type="button" hidden>Выйти</button><button class="btn" id="onlineSync" type="button" hidden>Сохранить в облако</button></div></div><div id="onlineMessage" role="status" style="font-size:12px;color:#a1a9d1;margin-top:8px">Создай аккаунт или войди, чтобы включить облачное сохранение.</div></section><section class="stats"><div class="stat"><span>🐾 Лапки</span><strong id="paws">0</strong></div><div class="stat"><span>👆 Сила клика</span><strong id="power">1</strong></div><div class="stat"><span>🤖 В секунду</span><strong id="rate">0</strong></div></section><p class="menu-caption">МЕНЮ ИГРЫ · выбери раздел</p><button id="menuToggle" class="menu-toggle" type="button" aria-label="Открыть меню" aria-controls="mainMenu" aria-expanded="false">☰</button><button id="menuBackdrop" class="menu-backdrop" type="button" aria-label="Закрыть меню" tabindex="-1"></button><nav class="menu-panel" id="mainMenu" aria-label="Главное меню"><div class="menu-sidebar-title"><span>🐾</span><b>JANIK MENU</b></div>
+</head><body><main class="app"><header class="top"><div class="brand"><div class="logo">🐈</div><div><h1>Janik: <span style="color:#a78bfa">Империя Лапок</span></h1><p>ТВОЯ ИМПЕРИЯ. ТВОИ ПРАВИЛА. ТВОИ ЛАПКИ!</p></div></div><div class="pills"><div class="pill" id="saveState">● автосохранение</div><button class="pill" id="onlineAccountLogout" type="button" hidden>☁️ Выйти</button><button class="pill" id="soundToggle" aria-pressed="false">🔇 Звук: выкл.</button><button class="pill" id="musicToggle" aria-pressed="false">🎵 Музыка: выкл.</button></div></header><section id="globalEventBanner" hidden aria-live="polite" style="margin:0 0 12px;padding:14px;border:1px solid #6b5cff;border-radius:16px;background:linear-gradient(110deg,#182b55,#3a205c);box-shadow:0 8px 28px #4b3aff33"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:28px">🎉</span><div style="min-width:0;flex:1"><strong id="globalEventTitle" style="display:block;font-size:15px">Глобальное событие</strong><span id="globalEventDescription" style="display:block;color:#d7dcff;font-size:12px;margin-top:3px;overflow-wrap:anywhere"></span></div><strong id="globalEventMultiplier" style="font-size:20px;color:#ffe58a;white-space:nowrap">×2</strong></div><div id="globalEventTime" style="font-size:11px;color:#c4cafa;margin-top:8px"></div></section><section class="panel" id="onlinePanel" style="margin:0 0 12px;padding:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><strong>☁️ Janik Online</strong><span id="onlineStatus" style="font-size:12px;color:#a1a9d1">Не выполнен вход</span></div><div id="authControls" style="display:grid;gap:8px;margin-top:10px"><input id="onlineEmail" type="email" autocomplete="email" placeholder="Электронная почта" style="padding:11px;border-radius:10px;border:1px solid #414b83;background:#0c1120;color:#f5f7ff"><input id="onlinePassword" type="password" autocomplete="current-password" placeholder="Пароль (минимум 6 символов)" style="padding:11px;border-radius:10px;border:1px solid #414b83;background:#0c1120;color:#f5f7ff"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="onlineRegister" type="button">Регистрация</button><button class="btn" id="onlineLogin" type="button">Войти</button><button class="btn danger" id="onlineLogout" type="button" hidden>Выйти</button><button class="btn" id="onlineSync" type="button" hidden>Сохранить в облако</button></div></div><div id="onlineMessage" role="status" style="font-size:12px;color:#a1a9d1;margin-top:8px">Создай аккаунт или войди, чтобы включить облачное сохранение.</div></section><section class="stats"><div class="stat"><span>🐾 Лапки</span><strong id="paws">0</strong></div><div class="stat"><span>👆 Сила клика</span><strong id="power">1</strong></div><div class="stat"><span>🤖 В секунду</span><strong id="rate">0</strong></div></section><p class="menu-caption">МЕНЮ ИГРЫ · выбери раздел</p><button id="menuToggle" class="menu-toggle" type="button" aria-label="Открыть меню" aria-controls="mainMenu" aria-expanded="false">☰</button><button id="menuBackdrop" class="menu-backdrop" type="button" aria-label="Закрыть меню" tabindex="-1"></button><nav class="menu-panel" id="mainMenu" aria-label="Главное меню"><div class="menu-sidebar-title"><span>🐾</span><b>JANIK MENU</b></div>
 <button class="menu-btn active" data-page="home"><span class="menu-icon">🐱</span><span><span class="menu-label">Главная</span><span class="menu-sub">Кликер и бонусы</span></span></button>
 <button class="menu-btn" data-page="shop"><span class="menu-icon">🛒</span><span><span class="menu-label">Магазин</span><span class="menu-sub">375 улучшений</span></span></button>
 <button class="menu-btn" data-page="features"><span class="menu-icon">✨</span><span><span class="menu-label">Механики</span><span class="menu-sub">Золото, задания, престиж</span></span></button>
@@ -1404,7 +1404,7 @@ function godBaseClickMultiplier(){return 1+(state.godBase?.workshop||0)*.04+(sta
 function godBaseAutoMultiplier(){return 1+(state.godBase?.reactor||0)*.06+(state.godBase?.garden||0)*.015}
 function godBaseOfflineMultiplier(){return 1+(state.godBase?.observatory||0)*.08}
 function clickGain(){const event=state.eventUntil>Date.now()&&state.eventType==='click'?2:1;return Math.min(MAX_VALUE,state.clickPower*state.multiplier*worldBonusMultiplier()*skillBonus()*comboBonus()*(1+state.prestige*0.5)*(1+state.petLevel*0.15)*petRarityMultiplier()*(1+safeNum(state.superPrestige,0)*1)*(state.secretModeUntil>Date.now()?2:1)*event*godPetClickMultiplier()*godBaseClickMultiplier())}
-function save(silent=true){if(window.__zhanikNoSave)return;try{state.gold=safeNum(state.gold,0);localStorage.setItem(GOLD_KEY,String(state.gold));localStorage.setItem(KEY,JSON.stringify(state));window.dispatchEvent(new CustomEvent('janik:save',{detail:state}));const stamp=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});$('saveState').textContent='● сохранено '+stamp;$('saveState').title='Последнее сохранение: '+new Date().toLocaleString('ru-RU');if(!silent)toast('Прогресс сохранён! 💾')}catch(e){$('saveState').textContent='⚠️ не сохранено';$('saveState').title='Браузер не смог записать сохранение';if(!silent)toast('Браузер не разрешил сохранение. Экспортируй резервную копию.')}}
+function save(silent=true){if(window.__zhanikNoSave)return;try{state.lastSeen=Date.now();state.gold=safeNum(state.gold,0);localStorage.setItem(GOLD_KEY,String(state.gold));localStorage.setItem(KEY,JSON.stringify(state));window.dispatchEvent(new CustomEvent('janik:save',{detail:state}));const stamp=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});$('saveState').textContent='● сохранено '+stamp;$('saveState').title='Последнее сохранение: '+new Date().toLocaleString('ru-RU');if(!silent)toast('Прогресс сохранён! 💾')}catch(e){$('saveState').textContent='⚠️ не сохранено';$('saveState').title='Браузер не смог записать сохранение';if(!silent)toast('Браузер не разрешил сохранение. Экспортируй резервную копию.')}}
 function load(){try{const raw=localStorage.getItem(KEY);if(!raw)return;const x=JSON.parse(raw);if(!x||typeof x!=='object')return;state.paws=safeNum(x.paws,0);state.autoIncomeEnabled=x.autoIncomeEnabled!==false;state.autoBoostLevel=Math.min(25,Math.max(0,Math.floor(safeNum(x.autoBoostLevel,0))));state.secretEggFound=x.secretEggFound===true;state.bonusTaken=x.bonusTaken===true;let loadedGold=safeNum(x.gold,0);
 try{const goldBackup=localStorage.getItem(GOLD_KEY);if(goldBackup!==null){const backupValue=Number(goldBackup);if(Number.isFinite(backupValue)&&backupValue>=0)loadedGold=Math.max(loadedGold,Math.min(MAX_VALUE,backupValue));}else{localStorage.setItem(GOLD_KEY,String(loadedGold));}}catch(e){}
 state.gold=loadedGold;state.prestige=Math.min(100000,Math.floor(safeNum(x.prestige,0)));state.clicks=Math.floor(safeNum(x.clicks,0));state.totalEarned=safeNum(x.totalEarned,0);state.purchases=Math.floor(safeNum(x.purchases,0));state.petLevel=Math.min(1000,Math.floor(safeNum(x.petLevel,0)));state.petRarity=Math.min(5,Math.max(0,Math.floor(safeNum(x.petRarity,0))));state.dailyDate=typeof x.dailyDate==='string'?x.dailyDate:'';state.dailyClaimed=x.dailyClaimed===true;state.dailyClicks=Math.floor(safeNum(x.dailyClicks,0));state.dailyPurchases=Math.floor(safeNum(x.dailyPurchases,0));state.wheelFreeDate=typeof x.wheelFreeDate==='string'?x.wheelFreeDate:'';state.wheelSpins=Math.floor(safeNum(x.wheelSpins,0));state.achievements=Array.isArray(x.achievements)?x.achievements.filter(a=>['firstClick','hundred','firstBuy','rich','pet','click500','buy10','gold100','boss1'].includes(a)):[];state.eventUntil=safeNum(x.eventUntil,0);state.eventType=typeof x.eventType==='string'?x.eventType:'';state.lastEvent=safeNum(x.lastEvent,0);state.bossIndex=Math.min(100000,Math.floor(safeNum(x.bossIndex,0)));state.bossHp=safeNum(x.bossHp,100)||100;state.world=Math.min(57,Math.floor(safeNum(x.world,0)));state.skillPoints=Math.min(1000000,Math.floor(safeNum(x.skillPoints,0)));const rawSkills=x.skills&&typeof x.skills==='object'&&!Array.isArray(x.skills)?x.skills:{};
@@ -2422,7 +2422,7 @@ window.addEventListener('janik:growth-award',event=>{
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { getDatabase, ref, get, set, update, push, onChildAdded, onValue, query, orderByChild, limitToLast, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 const firebaseConfig={apiKey:"AIzaSyD43sMaVlzgABfIDUrbo0vBHpjB15ah6pQ",authDomain:"janik-clicker-online.firebaseapp.com",databaseURL:"https://janik-clicker-online-default-rtdb.europe-west1.firebasedatabase.app",projectId:"janik-clicker-online",storageBucket:"janik-clicker-online.firebasestorage.app",messagingSenderId:"249823838375",appId:"1:249823838375:web:c146b8d19a37962e2e1b82"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app);
@@ -2465,6 +2465,59 @@ async function eraseBannedProgress(uid){
 function localGame(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch{return null}}
 async function uploadGame(show=true){if(!currentUser)return;const game=localGame();if(!game){message('Локальное сохранение не найдено.',true);return}try{await set(ref(db,'users/'+currentUser.uid+'/game'),{data:game,updatedAt:Date.now()});if(show)message('☁️ Прогресс сохранён в облаке!');}catch(e){message('Ошибка облачного сохранения: '+e.message,true)}}
 function scheduleUpload(){if(!currentUser||!cloudReady)return;clearTimeout(writeTimer);writeTimer=setTimeout(()=>{uploadGame(false);syncLeaderboard()},1400)}
+
+// Automatic cloud synchronization after an offline session.
+let reconnectSyncRunning=false;
+async function syncAfterReconnect(){
+ if(!currentUser||reconnectSyncRunning||!navigator.onLine)return;
+ reconnectSyncRunning=true;
+ try{
+  message('🌐 Интернет восстановлен. Проверяем прогресс…');
+  const uid=currentUser.uid;
+  const snap=await get(ref(db,'users/'+uid+'/game'));
+  if(auth.currentUser?.uid!==uid)return;
+  const cloudRecord=snap.exists()?snap.val():null;
+  const cloud=cloudRecord?.data||null;
+  const local=localGame();
+  const localTime=Number(local?.lastSeen)||0;
+  const cloudTime=Number(cloudRecord?.updatedAt)||Number(cloud?.lastSeen)||0;
+  if(cloud&&(!local||cloudTime>localTime)){
+   if(!local||confirm('В облаке найден более новый прогресс. Загрузить его на это устройство?\n\nОК — загрузить облачное сохранение.\nОтмена — оставить текущий прогресс на устройстве без перезаписи облака.')){
+    localStorage.setItem(KEY,JSON.stringify(cloud));
+    cloudReady=true;
+    message('☁️ Облачный прогресс загружен. Перезапускаем игру…');
+    location.reload();
+    return;
+   }
+   cloudReady=true;
+   message('Оставили локальный прогресс. Облако не перезаписано.');
+   return;
+  }
+  if(local){
+   await uploadGame(false);
+   await syncLeaderboard();
+   cloudReady=true;
+   message('☁️ Оффлайн-прогресс автоматически синхронизирован!');
+  }else if(cloud){
+   localStorage.setItem(KEY,JSON.stringify(cloud));
+   cloudReady=true;
+   location.reload();
+   return;
+  }else{
+   cloudReady=true;
+   message('Облачное сохранение пока пустое. Играй — прогресс будет синхронизироваться автоматически.');
+  }
+  await initGrowthSystems();
+ }catch(e){
+  cloudReady=false;
+  message('Не удалось синхронизировать прогресс. Он сохранён на устройстве; повторим при следующем подключении. '+(e?.message||''),true);
+ }finally{reconnectSyncRunning=false}
+}
+window.addEventListener('online',()=>{setTimeout(syncAfterReconnect,700)});
+window.addEventListener('focus',()=>{if(navigator.onLine&&!cloudReady)setTimeout(syncAfterReconnect,500)});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&navigator.onLine&&!cloudReady)setTimeout(syncAfterReconnect,500)});
+window.addEventListener('offline',()=>{message('📴 Нет интернета. Прогресс продолжает сохраняться на устройстве.')});
+
 
 // Online guilds and real-time guild chat.
 let activeGuildId=null,stopGuildChat=null;
@@ -3004,32 +3057,8 @@ $('u7GuildCreate').addEventListener('click',createOnlineGuild);$('u7GuildJoin').
 window.addEventListener('janik:save',scheduleUpload);
 async function register(){const email=$('onlineEmail').value.trim(),password=$('onlinePassword').value;if(!email||password.length<6){message('Введи почту и пароль минимум из 6 символов.',true);return}try{await createUserWithEmailAndPassword(auth,email,password);message('Аккаунт создан! Проверяем облачное сохранение…')}catch(e){message(friendly(e),true)}}
 async function login(){const email=$('onlineEmail').value.trim(),password=$('onlinePassword').value;if(!email||!password){message('Введи почту и пароль.',true);return}try{await signInWithEmailAndPassword(auth,email,password)}catch(e){message(friendly(e),true)}}
-async function novexEmailLink(){
- const email=$('onlineEmail').value.trim();
- if(!email){message('Сначала введи электронную почту.',true);$('onlineEmail').focus();return}
- try{
-  const actionCodeSettings={url:location.origin+location.pathname,handleCodeInApp:true};
-  await sendSignInLinkToEmail(auth,email,actionCodeSettings);
-  localStorage.setItem('novex_id_email_for_signin',email);
-  message('🆔 NOVEX ID: ссылка для входа отправлена на '+email+'. Открой письмо на этом устройстве.');
- }catch(e){message(friendly(e),true)}
-}
-async function completeNovexEmailLink(){
- if(!isSignInWithEmailLink(auth,location.href))return;
- let email='';try{email=localStorage.getItem('novex_id_email_for_signin')||''}catch(e){}
- if(!email)email=prompt('Введи почту, на которую пришла ссылка NOVEX ID:')||'';
- if(!email){message('Для завершения входа нужна почта.',true);return}
- try{
-  await signInWithEmailLink(auth,email,location.href);
-  try{localStorage.removeItem('novex_id_email_for_signin')}catch(e){}
-  history.replaceState({},document.title,location.pathname);
-  message('NOVEX ID подключён! Загружаем аккаунт…');
- }catch(e){message(friendly(e),true)}
-}
-
 function friendly(e){const c=e?.code||'';return ({'auth/email-already-in-use':'Эта почта уже зарегистрирована. Нажми «Войти».','auth/invalid-email':'Неправильный адрес почты.','auth/weak-password':'Пароль слишком простой. Используй минимум 6 символов.','auth/invalid-credential':'Неверная почта или пароль.','auth/network-request-failed':'Нет соединения. Проверь интернет и попробуй снова.','auth/too-many-requests':'Слишком много попыток. Подожди и попробуй позже.','auth/operation-not-allowed':'В Firebase не включён Email/Password.'})[c]||('Не удалось выполнить действие: '+(e?.message||c))}
-$('onlineRegister').addEventListener('click',register);$('onlineLogin').addEventListener('click',login);$('novexEmailLink').addEventListener('click',novexEmailLink);
-completeNovexEmailLink().catch(e=>message(friendly(e),true));
+$('onlineRegister').addEventListener('click',register);$('onlineLogin').addEventListener('click',login);
 $('onlineLogout').addEventListener('click',async()=>{try{await signOut(auth)}catch(e){message(friendly(e),true)}});
 $('onlineAccountLogout').addEventListener('click',async()=>{try{await signOut(auth)}catch(e){message(friendly(e),true)}});
 $('onlineSync').addEventListener('click',()=>uploadGame(true));
@@ -3074,7 +3103,7 @@ function prepareAccountStorage(uid){
 }
 onAuthStateChanged(auth,async user=>{
  if(user&&prepareAccountStorage(user.uid)){currentUser=user;cloudReady=false;location.reload();return;}
- currentUser=user;cloudReady=false;watchGlobalEvents();if(!user&&publicProfileHeartbeat){clearInterval(publicProfileHeartbeat);publicProfileHeartbeat=null;}$('onlinePanel').hidden=!!user;$('onlineAccountLogout').hidden=!user;$('onlineLogout').hidden=!user;$('onlineSync').hidden=!user;$('onlineEmail').disabled=!!user;$('onlinePassword').disabled=!!user;$('onlineRegister').hidden=!!user;$('onlineLogin').hidden=!!user;$('novexEmailLink').hidden=!!user;
+ currentUser=user;cloudReady=false;watchGlobalEvents();if(!user&&publicProfileHeartbeat){clearInterval(publicProfileHeartbeat);publicProfileHeartbeat=null;}$('onlinePanel').hidden=!!user;$('onlineAccountLogout').hidden=!user;$('onlineLogout').hidden=!user;$('onlineSync').hidden=!user;$('onlineEmail').disabled=!!user;$('onlinePassword').disabled=!!user;$('onlineRegister').hidden=!!user;$('onlineLogin').hidden=!!user;
  if(!user){stopGrowthListeners();if(stopCreatorMonitor){stopCreatorMonitor();stopCreatorMonitor=null}if(stopBanWatch){stopBanWatch();stopBanWatch=null}if(stopFriendRequests){stopFriendRequests();stopFriendRequests=null}if(stopFriendships){stopFriendships();stopFriendships=null}friendshipCache={};staffRole='';refreshAdminVisibility();clearGuildChat();activeGuildId=null;guildPanel.hidden=true;loadGuildDirectory();profileData={name:'',avatar:'🐱'};setupProfile();paintProfile();$('profileStatus').textContent='Войди в аккаунт, чтобы настроить профиль.';status('Не выполнен вход');message('Создай аккаунт или войди, чтобы включить облачное сохранение.');return}
  status('Выполнен вход: '+(user.email||'игрок'));message('Проверяем облачное сохранение…');
  try{
@@ -3479,6 +3508,45 @@ html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb, body *::-webkit-sc
  window.addEventListener('janik:save',render);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
  setTimeout(()=>{render();connectBoss()},900);
+})();
+</script>
+
+
+<style id="janik-offline-overlay-style">
+#janikOfflineLayer{position:fixed;inset:0;z-index:2147483646;display:none;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at top,#263653 0%,#111827 62%);color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;text-align:center}
+#janikOfflineLayer .inner{width:min(100%,360px)}
+#janikOfflineLayer .mark{font-size:54px;margin-bottom:12px}
+#janikOfflineLayer h2{font-size:25px;margin:8px 0}
+#janikOfflineLayer p{color:#cbd5e1;line-height:1.5;margin:0 0 18px}
+#janikOfflineLayer button{width:100%;min-height:48px;margin:5px 0;border:0;border-radius:14px;padding:12px 16px;font-size:15px;font-weight:700;color:white;background:#2563eb}
+#janikOfflineLayer button.secondary{background:#263449;border:1px solid #475569}
+</style>
+<div id="janikOfflineLayer" role="dialog" aria-live="polite">
+ <div class="inner"><div class="mark">📡</div><h2 id="janikOfflineTitle">Нет соединения с интернетом</h2><p id="janikOfflineText">Можно продолжить игру оффлайн. Прогресс сохранится на устройстве, а при возвращении интернета мы попробуем синхронизировать его с облаком.</p><button id="janikOfflineRetry" type="button">Повторить подключение</button><button id="janikOfflineContinue" class="secondary" type="button">Оффлайн-режим</button></div>
+</div>
+<script id="janik-offline-overlay-script">
+(()=>{
+ const layer=document.getElementById('janikOfflineLayer');
+ const title=document.getElementById('janikOfflineTitle');
+ const desc=document.getElementById('janikOfflineText');
+ const retry=document.getElementById('janikOfflineRetry');
+ const cont=document.getElementById('janikOfflineContinue');
+ if(!layer)return;
+ const show=()=>{layer.style.display='flex'};
+ const hide=()=>{layer.style.display='none'};
+ if(navigator.onLine===false)show();
+ retry.addEventListener('click',()=>{
+  if(navigator.onLine===false){title.textContent='Нет соединения с интернетом';desc.textContent='Интернет всё ещё недоступен. Проверь Wi-Fi или мобильную сеть и попробуй снова.';return}
+  title.textContent='Подключение восстановлено';desc.textContent='Перезапускаем игру и подключаем облачную синхронизацию…';location.reload();
+ });
+ cont.addEventListener('click',hide);
+ window.addEventListener('offline',show);
+ window.addEventListener('online',()=>{
+  if(layer.style.display==='flex'){
+   title.textContent='Интернет восстановлен!';
+   desc.textContent='Нажми «Повторить подключение», чтобы перезапустить игру и синхронизировать прогресс. Или продолжай играть — синхронизация запустится автоматически.';
+  }
+ });
 })();
 </script>
 
